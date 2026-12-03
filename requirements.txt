@@ -1,0 +1,15 @@
+# The app: reading, search, the checks, the agent and the web page.
+# (deploy_space.py writes the Space's requirements with exact versions from your environment.)
+traceground==0.2.0
+langchain-core>=1.6
+langchain-openai>=1.0      # the Hugging Face router (OpenAI-compatible)
+langchain-groq>=1.1
+python-dotenv
+requests
+pymupdf>=1.26             # reads the PDFs; AGPL-3.0, hence this project's license (decision D8)
+numpy                     # ocr.py: the page image (fastembed brings it too)
+pillow                    # ocr.py: turning a tilted scan level (gradio brings it too)
+fastembed>=0.7            # sentence embeddings on the CPU (ONNX) for search.py; brings numpy
+langgraph>=1.2            # the agent's steps (agent.py), as in project 2
+huggingface_hub           # space_documents.py, upload_documents.py, deploy_space.py (gradio brings it too)
+gradio==6.27.0            # the web page (app.py); the version project 2 runs on its Space

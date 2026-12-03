@@ -1,0 +1,243 @@
+{
+ "about": "One word for each insurance term in each language, given to the model with every translation (translate.py), so that every answer uses the same word: in the first two runs (2026-11-28) one Bengali translation called the Sum Insured বীমাকৃত অর্থ, বিমা রাশি and বীমা পরিমাণ in different answers. No official list of these terms was found for any of the four languages (IRDAI's consumer site policyholder.gov.in has a Hindi page on the health insurance regulations, but its text uses the English terms), so the words are chosen for being plain and common, not as official: Bengali by Animesh; Hindi, Marathi and Telugu by Claude, the AI assistant that wrote this app. The English term follows in brackets the first time, so that a reader can find it in the policy.",
+ "chosen_by": {
+  "hi": "Claude",
+  "bn": "Animesh (proposed by Claude, confirmed by Animesh on 2026-11-28, spelling বিমা, digits 0-9; \"policy schedule\" added on 2026-11-29, after a translation called the Schedule তালিকা, a list, and confirmed by Animesh on 2026-11-30; \"clause\" added on 2026-11-30 as ক্লজ, Animesh's choice over ধারা; \"rupees\" (টাকা, not রুপি) and \"document\" (নথি, as in the app's own words) added on 2026-11-30, confirmed by Animesh; \"covered\" (কভার, as in the কভারেজ the answers use; not আচ্ছাদিত, which a translation wrote for \"provided the same are covered\") added on 2026-11-30: Animesh found কভার করা হয় and বিমার আওতায় আসে both right, and Claude kept কভার, so that one English word has one Bengali word; \"discharged\" (হাসপাতাল থেকে ছুটি, not ছাড়ার পর, which reads as leaving) and \"contestable\" (প্রশ্ন তোলা: \"shall not be contestable\", প্রশ্ন তোলা যাবে না, not প্রতিদ্বন্দ্বিতাযোগ্য) from Animesh's marks of the translation sheet of 2026-11-30)",
+  "mr": "Claude",
+  "te": "Claude"
+ },
+ "terms": {
+  "Sum Insured": {
+   "hi": "बीमा राशि",
+   "bn": "বিমা রাশি",
+   "mr": "विमा रक्कम",
+   "te": "బీమా మొత్తం"
+  },
+  "premium": {
+   "hi": "प्रीमियम",
+   "bn": "প্রিমিয়াম",
+   "mr": "प्रीमियम",
+   "te": "ప్రీమియం"
+  },
+  "policyholder": {
+   "hi": "पॉलिसीधारक",
+   "bn": "পলিসিধারক",
+   "mr": "पॉलिसीधारक",
+   "te": "పాలసీదారు"
+  },
+  "Insured Person": {
+   "hi": "बीमित व्यक्ति",
+   "bn": "বিমাকৃত ব্যক্তি",
+   "mr": "विमाधारक व्यक्ती",
+   "te": "బీమా చేయబడిన వ్యక్తి"
+  },
+  "insurer": {
+   "hi": "बीमा कंपनी",
+   "bn": "বিমা কোম্পানি",
+   "mr": "विमा कंपनी",
+   "te": "బీమా కంపెనీ"
+  },
+  "claim": {
+   "hi": "दावा",
+   "bn": "দাবি",
+   "mr": "दावा",
+   "te": "క్లెయిమ్"
+  },
+  "cashless": {
+   "hi": "कैशलेस",
+   "bn": "ক্যাশলেস",
+   "mr": "कॅशलेस",
+   "te": "క్యాష్‌లెస్"
+  },
+  "co-payment": {
+   "hi": "सह-भुगतान",
+   "bn": "কো-পেমেন্ট",
+   "mr": "सह-भरणा",
+   "te": "సహ-చెల్లింపు"
+  },
+  "deductible": {
+   "hi": "कटौती योग्य राशि",
+   "bn": "ডিডাক্টিবল",
+   "mr": "वजावट रक्कम",
+   "te": "డిడక్టిబుల్"
+  },
+  "waiting period": {
+   "hi": "प्रतीक्षा अवधि",
+   "bn": "অপেক্ষার সময়কাল",
+   "mr": "प्रतीक्षा कालावधी",
+   "te": "వేచి ఉండే కాలం"
+  },
+  "pre-existing disease": {
+   "hi": "पहले से मौजूद बीमारी",
+   "bn": "আগে থেকে থাকা রোগ",
+   "mr": "आधीपासून असलेला आजार",
+   "te": "ముందే ఉన్న వ్యాధి"
+  },
+  "exclusion": {
+   "hi": "अपवर्जन",
+   "bn": "বর্জন",
+   "mr": "अपवाद",
+   "te": "మినహాయింపు"
+  },
+  "renewal": {
+   "hi": "नवीनीकरण",
+   "bn": "নবীকরণ",
+   "mr": "नूतनीकरण",
+   "te": "పునరుద్ధరణ"
+  },
+  "grace period": {
+   "hi": "छूट अवधि",
+   "bn": "গ্রেস পিরিয়ড",
+   "mr": "सवलत कालावधी",
+   "te": "గ్రేస్ పీరియడ్"
+  },
+  "portability": {
+   "hi": "पोर्टेबिलिटी",
+   "bn": "পোর্টেবিলিটি",
+   "mr": "पोर्टेबिलिटी",
+   "te": "పోర్టబిలిటీ"
+  },
+  "hospitalisation": {
+   "hi": "अस्पताल में भर्ती",
+   "bn": "হাসপাতালে ভর্তি",
+   "mr": "रुग्णालयात दाखल होणे",
+   "te": "ఆసుపత్రిలో చేరడం"
+  },
+  "pre-hospitalisation expenses": {
+   "hi": "भर्ती से पहले के खर्च",
+   "bn": "ভর্তির আগের খরচ",
+   "mr": "दाखल होण्यापूर्वीचा खर्च",
+   "te": "ఆసుపత్రిలో చేరడానికి ముందు ఖర్చులు"
+  },
+  "post-hospitalisation expenses": {
+   "hi": "छुट्टी के बाद के खर्च",
+   "bn": "ছাড়া পাওয়ার পরের খরচ",
+   "mr": "डिस्चार्जनंतरचा खर्च",
+   "te": "డిశ్చార్జ్ తర్వాత ఖర్చులు"
+  },
+  "in-patient": {
+   "hi": "भर्ती रोगी",
+   "bn": "ভর্তি রোগী",
+   "mr": "आंतररुग्ण",
+   "te": "ఇన్‌పేషెంట్"
+  },
+  "day care treatment": {
+   "hi": "डे केयर उपचार",
+   "bn": "ডে কেয়ার চিকিৎসা",
+   "mr": "डे केअर उपचार",
+   "te": "డే కేర్ చికిత్స"
+  },
+  "network hospital": {
+   "hi": "नेटवर्क अस्पताल",
+   "bn": "নেটওয়ার্ক হাসপাতাল",
+   "mr": "नेटवर्क रुग्णालय",
+   "te": "నెట్‌వర్క్ ఆసుపత్రి"
+  },
+  "room rent": {
+   "hi": "कमरे का किराया",
+   "bn": "রুম ভাড়া",
+   "mr": "खोली भाडे",
+   "te": "గది అద్దె"
+  },
+  "sub-limit": {
+   "hi": "उप-सीमा",
+   "bn": "উপ-সীমা",
+   "mr": "उप-मर्यादा",
+   "te": "ఉప-పరిమితి"
+  },
+  "moratorium period": {
+   "hi": "अधिस्थगन अवधि",
+   "bn": "মোরাটোরিয়াম সময়কাল",
+   "mr": "मोरेटोरियम कालावधी",
+   "te": "మారటోరియం కాలం"
+  },
+  "no claim bonus": {
+   "hi": "नो क्लेम बोनस",
+   "bn": "নো ক্লেম বোনাস",
+   "mr": "नो क्लेम बोनस",
+   "te": "నో క్లెయిమ్ బోనస్"
+  },
+  "cumulative bonus": {
+   "hi": "संचयी बोनस",
+   "bn": "ক্রমবর্ধমান বোনাস",
+   "mr": "संचयी बोनस",
+   "te": "సంచిత బోనస్"
+  },
+  "policy schedule": {
+   "hi": "पॉलिसी अनुसूची",
+   "bn": "পলিসি শিডিউল",
+   "mr": "पॉलिसी शेड्यूल",
+   "te": "పాలసీ షెడ్యూల్"
+  },
+  "clause": {
+   "hi": "खंड",
+   "bn": "ক্লজ",
+   "mr": "कलम",
+   "te": "నిబంధన"
+  },
+  "rupees": {
+   "hi": "रुपये",
+   "bn": "টাকা",
+   "mr": "रुपये",
+   "te": "రూపాయలు"
+  },
+  "document": {
+   "hi": "दस्तावेज़",
+   "bn": "নথি",
+   "mr": "दस्तऐवज",
+   "te": "పత్రం"
+  },
+  "covered": {
+   "hi": "कवर",
+   "bn": "কভার",
+   "mr": "कव्हर",
+   "te": "కవర్"
+  },
+  "discharged": {
+   "hi": "अस्पताल से छुट्टी",
+   "bn": "হাসপাতাল থেকে ছুটি",
+   "mr": "डिस्चार्ज",
+   "te": "డిశ్చార్జ్"
+  },
+  "contestable": {
+   "hi": "चुनौती",
+   "bn": "প্রশ্ন তোলা",
+   "mr": "आव्हान",
+   "te": "సవాలు"
+  }
+ },
+ "bengali_choices": {
+  "Sum Insured": [
+   "বিমা রাশি",
+   "বীমা রাশি",
+   "বীমাকৃত অর্থ",
+   "বীমা পরিমাণ"
+  ],
+  "co-payment": [
+   "কো-পেমেন্ট",
+   "সহ-অর্থপ্রদান",
+   "সহ-প্রদান"
+  ],
+  "spelling of insurance": [
+   "বিমা",
+   "বীমা"
+  ],
+  "renewal": [
+   "নবীকরণ",
+   "পুনর্নবীকরণ",
+   "নবায়ন"
+  ],
+  "exclusion": [
+   "বর্জন",
+   "বাদ দেওয়া বিষয়"
+  ],
+  "claim": [
+   "দাবি",
+   "ক্লেম"
+  ],
+  "covered": [
+   "কভার",
+   "বিমার আওতায়"
+  ]
+ }
+}

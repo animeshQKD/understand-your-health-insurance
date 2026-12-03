@@ -1,0 +1,31 @@
+# secrets
+.env
+# users' documents and anything derived from them: never committed
+data/
+uploads/
+logs/
+results/
+# public policy wordings fetched by script (their terms decide whether they may be redistributed)
+documents/
+# no PDF anywhere: the tests make their own (tests/policy_factory.py), and a wording or a policy kept
+# elsewhere in the folder must never be committed by "git add ."
+*.pdf
+# screenshots and pictures of the app or of a document
+*.png
+*.jpg
+*.jpeg
+# Tesseract's language file for OCR, fetched by script (python fetch_ocr_data.py)
+tessdata/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+fastembed_cache/
+demo_output.txt
+tests.txt
+# terminal output and logs of local runs (answers.txt, eval_heldout*.txt, app_log.txt, ...): they hold
+# answers, passages of the wordings and the questions written for measuring
+*.txt
+!requirements.txt
+!requirements-dev.txt

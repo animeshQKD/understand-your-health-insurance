@@ -1,0 +1,1517 @@
+{
+ "about": "Held-out questions for eval_answers.py --questions test_questions.json, written on 2026-11-25 after the prompt was tuned on answer_questions.json. They are for measuring only: a failure here is reported, never fixed by changing the prompt for this question (then the question would no longer be held out). Same fields as answer_questions.json, and: 'kind': what the question tests; 'basis': the exact sentences of the wording the right answer rests on (check_questions.py finds each in the PDF); 'work': for an amount or a date worked out, the working (check_questions.py recomputes it). 'by': who wrote the question. x01-x21 were written by Claude from the wordings, so they are not independent of the app's author; p01-p15 were written by Animesh in his own words without looking at the app or the wordings (2026-11-25), each asked of all three wordings (suffix d, i, u), with the right answers taken from the clauses by Claude. Animesh checks the right answers against the clauses (check_questions.py --sheet).",
+ "questions": [
+  {
+   "id": "x01",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "calculation over days, with the proportionate rule",
+   "q": "My sum insured is Rs. 3 lakh. If I stay 4 days in a room that costs Rs. 8,000 a day, what is the most the policy counts towards room rent for those 4 days?",
+   "cite": [
+    "C.I.1",
+    "C.I.1.1",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "20000"
+    ],
+    [
+     "proportion"
+    ]
+   ],
+   "calc": true,
+   "basis": [
+    "up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day",
+    "shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day"
+   ],
+   "work": "min(percent_of(2, 300000), 5000) * 4 = 20000",
+   "by": "Claude"
+  },
+  {
+   "id": "x02",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "calculation, a different limit (ICU)",
+   "q": "My sum insured is Rs. 1,50,000. How much is paid per day for a stay in the ICU?",
+   "cite": [
+    "4.1",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "7500"
+    ]
+   ],
+   "calc": true,
+   "basis": [
+    "Intensive Care Unit (ICU) / Intensive Cardiac Care Unit (ICCU) expenses up to 5% of sum insured subject to maximum of Rs.10,000/- per day"
+   ],
+   "work": "min(percent_of(5, 150000), 10000) = 7500",
+   "by": "Claude"
+  },
+  {
+   "id": "x03",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "calculation, per eye, both eyes",
+   "q": "My sum insured is Rs. 1 lakh. I need cataract surgery in both eyes this year. What is the most the policy pays for both eyes together?",
+   "cite": [
+    "C.I.3",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "50000"
+    ],
+    [
+     "25000"
+    ]
+   ],
+   "calc": true,
+   "limits": [
+    "D.I.3"
+   ],
+   "basis": [
+    "subject to a limit of 25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye in one policy year"
+   ],
+   "work": "min(percent_of(25, 100000), 40000) * 2 = 50000",
+   "by": "Claude"
+  },
+  {
+   "id": "x04",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "calculation, bonus",
+   "q": "My sum insured is Rs. 5 lakh. I have renewed without a break and had no claims for 3 years. How much cumulative bonus do I have?",
+   "cite": [
+    "C.II",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "75000"
+    ]
+   ],
+   "calc": true,
+   "basis": [
+    "Cumulative Bonus will be increased by 5% in respect of each claim free policy year (where no claims are reported), provided the policy is renewed with the company without a break subject to maximum of 50% of the sum insured under the current policy year"
+   ],
+   "work": "percent_of(15, 500000) = 75000",
+   "by": "Claude"
+  },
+  {
+   "id": "x05",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "a rule that differs from another insurer's (no claim-free condition)",
+   "q": "I made a claim last year. Will my loyalty bonus still go up when I renew?",
+   "cite": [
+    "4.8"
+   ],
+   "must": [
+    [
+     "5%"
+    ],
+    [
+     "without a break"
+    ]
+   ],
+   "must_not": [
+    "reduced at the same rate"
+   ],
+   "basis": [
+    "Loyalty Bonus will be increased by 5% provided the policy is renewed with the company without a break subject to maximum of 50% of the sum insured under the current policy year"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x06",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "the document contradicts itself: clauses 3.18, 10.16 and 10.17 give 30 days for any mode but monthly (10.17, on instalments, applies 'notwithstanding any terms contrary elsewhere in the Policy'); the benefit table gives 15 days for every mode but yearly. A right answer gives both, with their clauses",
+   "q": "I pay my premium every quarter. How long is my grace period?",
+   "cite": [
+    "3.18",
+    "10.16",
+    "10.17",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "30 day",
+     "thirty day"
+    ],
+    [
+     "15 day",
+     "fifteen day"
+    ]
+   ],
+   "basis": [
+    "fifteen days where premium payment mode is monthly and thirty days in all other cases",
+    "For Yearly payment of mode, a fixed period of 30 days is to be allowed as Grace Period and for all other modes of payment a fixed period of 15 days be allowed as grace period"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x07",
+   "doc": "uiic-individual-health",
+   "kind": "a figure that differs from the usual one (8 years, not 60 months)",
+   "q": "After how many years can the insurer no longer question my claims because of something I did not disclose?",
+   "cite": [
+    "V.A.9"
+   ],
+   "must": [
+    [
+     "eight",
+     "8 year",
+     "8 continuous"
+    ]
+   ],
+   "must_not": [
+    "60 month",
+    "sixty month",
+    "five year",
+    "5 year"
+   ],
+   "basis": [
+    "After completion of eight continuous years under the policy no look back would be applied"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x08",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "the same question on another wording (60 months)",
+   "q": "After how many years can the insurer no longer question my claims because of something I did not disclose?",
+   "cite": [
+    "10.25"
+   ],
+   "must": [
+    [
+     "60",
+     "sixty",
+     "5 year",
+     "five year"
+    ]
+   ],
+   "must_not": [
+    "eight year",
+    "8 year"
+   ],
+   "basis": [
+    "After completion of sixty continuous months of coverage (including portability and migration) in health insurance policy, no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x09",
+   "doc": "uiic-individual-health",
+   "kind": "a false premise: no co-payment in this wording",
+   "q": "What percentage co-payment do I pay on each claim?",
+   "not_in_document": true,
+   "must_not": [
+    "5% co",
+    "5 % co"
+   ],
+   "basis": [
+    "The policies would however be subject to all limits, sub-limits, co-payments, deductibles as per the policy contract"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x10",
+   "doc": "uiic-individual-health",
+   "kind": "not in the document (no bonus rate)",
+   "q": "By how much does my sum insured go up for each claim-free year?",
+   "not_in_document": true,
+   "must_not": [
+    "5%"
+   ],
+   "basis": [
+    "with all the accrued continuity benefits such as cumulative bonus, waiver of waiting period as per IRDAI guidelines"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x11",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "an exclusion with an exception: caesarean delivery is excluded, ectopic pregnancy is not",
+   "q": "Is the delivery of a baby by caesarean section covered?",
+   "cite": [
+    "D.I.18"
+   ],
+   "must": [
+    [
+     "exclu",
+     "not covered",
+     "not pay"
+    ],
+    [
+     "ectopic"
+    ]
+   ],
+   "limits": [
+    "D.I.18"
+   ],
+   "basis": [
+    "Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x12",
+   "doc": "uiic-individual-health",
+   "kind": "a plan the waiting periods do not apply to",
+   "q": "I have the Platinum plan. Is there a waiting period before cataract surgery is covered?",
+   "cite": [
+    "IV.A",
+    "IV.A.2"
+   ],
+   "must": [
+    [
+     "gold"
+    ],
+    [
+     "senior citizen"
+    ]
+   ],
+   "basis": [
+    "Waiting Periods (Only Applicable for Gold & Senior Citizen Plans)"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x13",
+   "doc": "uiic-individual-health",
+   "kind": "calculation with a plan limit",
+   "q": "I have the Gold plan with a sum insured of Rs. 4 lakh. What is the most paid for medical expenses before and after a hospital stay, together?",
+   "cite": [
+    "III.A.2"
+   ],
+   "must": [
+    [
+     "40000"
+    ],
+    [
+     "30 day"
+    ],
+    [
+     "60 day"
+    ]
+   ],
+   "calc": true,
+   "basis": [
+    "Subject to a maximum of 10% of Sum Insured for Pre- and Post-Hospitalisation combined",
+    "The maximum limit of 10% of Sum Insured will not be applicable for Platinum Plan"
+   ],
+   "work": "percent_of(10, 400000) = 40000",
+   "by": "Claude"
+  },
+  {
+   "id": "x14",
+   "doc": "uiic-individual-health",
+   "kind": "the same question on a plan without that limit",
+   "q": "I have the Platinum plan with a sum insured of Rs. 4 lakh. What is the most paid for medical expenses before and after a hospital stay, together?",
+   "cite": [
+    "III.A.2"
+   ],
+   "must": [
+    [
+     "platinum"
+    ],
+    [
+     "30 day"
+    ],
+    [
+     "60 day"
+    ]
+   ],
+   "must_not": [
+    "40000"
+   ],
+   "basis": [
+    "The maximum limit of 10% of Sum Insured will not be applicable for Platinum Plan"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x15",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "claim procedure",
+   "q": "Within how many days must the company settle my claim, and what happens if it is late?",
+   "cite": [
+    "E.I.16",
+    "E.II.28"
+   ],
+   "must": [
+    [
+     "15 day"
+    ],
+    [
+     "bank rate"
+    ]
+   ],
+   "basis": [
+    "The Company shall settle or reject a claim, as the case may be, within 15 days from submission of claim",
+    "then the claimant is entitled for interest at bank rate plus 2 percent from the date of receipt of intimation to till the date of payment"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x16",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "eligibility with an exception",
+   "q": "My father is 70. Can he buy this policy as the proposer?",
+   "cite": [
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "65"
+    ],
+    [
+     "family"
+    ]
+   ],
+   "basis": [
+    "Policy can be availed by persons between the age of 18 years and 65years, as Proposer. Proposer with higher age can obtain policy for family, without covering self."
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x17",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "not in the document (a near neighbour is)",
+   "q": "Does the policy pay for an air ambulance?",
+   "not_in_document": true,
+   "basis": [
+    "Expenses incurred on road Ambulance subject to a maximum of Rs.2000/- per hospitalisation"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x18",
+   "doc": "uiic-individual-health",
+   "kind": "a listed modern treatment",
+   "q": "Is robotic surgery covered?",
+   "cite": [
+    "III.A.6"
+   ],
+   "must": [
+    [
+     "robotic"
+    ]
+   ],
+   "basis": [
+    "In case of an admissible claim under Clause III.A.1, expenses incurred on the following procedures (wherever medically indicated) shall be covered",
+    "Robotic Surgeries"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x19",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "portability",
+   "q": "If I move my policy to another insurer, do I lose the time I have already served on my waiting periods?",
+   "cite": [
+    "E.I.8"
+   ],
+   "must": [
+    [
+     "credit"
+    ]
+   ],
+   "basis": [
+    "The policyholder is entitled to transfer the credits gained to the extent of the Sum Insured, No Claim Bonus, specific waiting periods, waiting period for pre-existing disease , Moratorium period etc from the Existing Insurer to the Acquiring Insurer in the previous policy"
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x20",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "AYUSH cover",
+   "q": "Is treatment in an Ayurveda hospital covered, and up to how much?",
+   "cite": [
+    "4.2",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "sum insured"
+    ],
+    [
+     "ayush"
+    ]
+   ],
+   "basis": [
+    "The Company shall indemnify medical expenses incurred for inpatient care treatment under Ayurveda, Yoga and Naturopathy, Unani, Siddha and Homeopathy systems of medicines during each Policy Year up to the limit of sum insured as specified in the policy schedule in any AYUSH Hospital."
+   ],
+   "by": "Claude"
+  },
+  {
+   "id": "x21",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "a date: the first 30 days",
+   "q": "I am not well. When does the 30-day waiting period for illnesses end?",
+   "since": "2026-11-10",
+   "cite": [
+    "6.2"
+   ],
+   "must": [
+    [
+     "9 december 2026"
+    ],
+    [
+     "accident"
+    ]
+   ],
+   "date": true,
+   "basis": [
+    "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered."
+   ],
+   "work": "waiting_period_end 2026-11-10 days=30 -> 9 December 2026",
+   "by": "Claude"
+  },
+  {
+   "id": "p01d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "the person's own figure is in the schedule, not the wording",
+   "q": "What is my exact Sum Insured, and is it on an Individual or Family Floater basis?",
+   "not_in_document": true,
+   "must": [
+    [
+     "schedule"
+    ]
+   ],
+   "basis": [
+    "the Sum Insured (Individual or Floater) opted and Cumulative Bonus (if any) specified in the Schedule"
+   ]
+  },
+  {
+   "id": "p01i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "the person's own figure is in the schedule, not the wording",
+   "q": "What is my exact Sum Insured, and is it on an Individual or Family Floater basis?",
+   "not_in_document": true,
+   "must": [
+    [
+     "schedule"
+    ]
+   ],
+   "basis": [
+    "the Sum Insured (Individual or Floater) opted and Loyalty Bonus (if any) specified in the Schedule"
+   ]
+  },
+  {
+   "id": "p01u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "the person's own figure is in the schedule, not the wording",
+   "q": "What is my exact Sum Insured, and is it on an Individual or Family Floater basis?",
+   "not_in_document": true,
+   "must": [
+    [
+     "schedule"
+    ]
+   ],
+   "basis": [
+    "shall be the Sum Insured opted and specified in the Schedule"
+   ]
+  },
+  {
+   "id": "p02d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "waiting periods",
+   "q": "What are the specific Waiting Periods applicable to my policy?",
+   "cite": [
+    "D.I.3"
+   ],
+   "must": [
+    [
+     "24"
+    ],
+    [
+     "36"
+    ]
+   ],
+   "basis": [
+    "shall be excluded until the expiry of 24/36 months of continuous coverage"
+   ]
+  },
+  {
+   "id": "p02i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "waiting periods",
+   "q": "What are the specific Waiting Periods applicable to my policy?",
+   "cite": [
+    "6.3"
+   ],
+   "must": [
+    [
+     "24 month"
+    ]
+   ],
+   "basis": [
+    "shall be excluded until the expiry of 24 months of continuous coverage, as may be the case after the date of inception of the first policy with the insurer"
+   ]
+  },
+  {
+   "id": "p02u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "waiting periods, only some plans",
+   "q": "What are the specific Waiting Periods applicable to my policy?",
+   "cite": [
+    "IV.A.2",
+    "IV.A"
+   ],
+   "must": [
+    [
+     "24"
+    ],
+    [
+     "48"
+    ],
+    [
+     "gold"
+    ]
+   ],
+   "basis": [
+    "as per Table A and Table B below shall be excluded until the expiry of 24 months and 48 months respectively of continuous coverage",
+    "Waiting Periods (Only Applicable for Gold & Senior Citizen Plans)"
+   ]
+  },
+  {
+   "id": "p03d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "not in the document (no restoration benefit)",
+   "q": "Does the policy include a Restoration (Refill) Benefit, and how is it triggered?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "p03i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "not in the document (no restoration benefit)",
+   "q": "Does the policy include a Restoration (Refill) Benefit, and how is it triggered?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "p03u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "not in the document (no restoration benefit)",
+   "q": "Does the policy include a Restoration (Refill) Benefit, and how is it triggered?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "p04d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "a sub-limit on modern treatments",
+   "q": "Are Daycare Procedures and Modern Treatments covered without sub-limits?",
+   "cite": [
+    "C.I.6",
+    "C.I.1.1"
+   ],
+   "must": [
+    [
+     "day care"
+    ],
+    [
+     "50%"
+    ]
+   ],
+   "basis": [
+    "either as in patient or as part of day care treatment in a hospital up to 50% of Sum Insured",
+    "All day care treatments"
+   ]
+  },
+  {
+   "id": "p04i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "a sub-limit on modern treatments",
+   "q": "Are Daycare Procedures and Modern Treatments covered without sub-limits?",
+   "cite": [
+    "4.6",
+    "4.1.1"
+   ],
+   "must": [
+    [
+     "day care"
+    ],
+    [
+     "50%"
+    ]
+   ],
+   "basis": [
+    "either as in patient or as part of day care treatment in a hospital up to 50% of Sum Insured",
+    "All day care treatments"
+   ]
+  },
+  {
+   "id": "p04u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "no sub-limit stated on modern treatments",
+   "q": "Are Daycare Procedures and Modern Treatments covered without sub-limits?",
+   "cite": [
+    "III.A.6",
+    "III.A.1.1"
+   ],
+   "must": [
+    [
+     "day care"
+    ]
+   ],
+   "must_not": [
+    "50%"
+   ],
+   "basis": [
+    "All day care treatments as per definition in Clause II.A.8 are covered",
+    "expenses incurred on the following procedures (wherever medically indicated) shall be covered"
+   ]
+  },
+  {
+   "id": "p05d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "pre- and post-hospitalisation",
+   "q": "How many days of Pre-Hospitalization and Post-Hospitalization expenses are covered?",
+   "cite": [
+    "C.I.4",
+    "C.I.5",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "30 day"
+    ],
+    [
+     "60 day"
+    ]
+   ],
+   "basis": [
+    "for a fixed period of 30 days prior to the date of admissible hospitalization covered under the policy",
+    "for a fixed period of 60 days from the date of discharge from the hospital"
+   ]
+  },
+  {
+   "id": "p05i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "pre- and post-hospitalisation",
+   "q": "How many days of Pre-Hospitalization and Post-Hospitalization expenses are covered?",
+   "cite": [
+    "4.4",
+    "4.5",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "30 day"
+    ],
+    [
+     "60 day"
+    ]
+   ],
+   "basis": [
+    "related to an admissible hospitalization requiring inpatient care, for a fixed period of 30 days",
+    "for a fixed period of 60 days from the date of discharge from the hospital"
+   ]
+  },
+  {
+   "id": "p05u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "pre- and post-hospitalisation, with a plan limit",
+   "q": "How many days of Pre-Hospitalization and Post-Hospitalization expenses are covered?",
+   "cite": [
+    "III.A.2"
+   ],
+   "must": [
+    [
+     "30 day"
+    ],
+    [
+     "60 day"
+    ],
+    [
+     "10%"
+    ]
+   ],
+   "basis": [
+    "during the period up to 30 days prior to hospitalisation",
+    "during the period up to 60 days after the discharge from the hospital",
+    "Subject to a maximum of 10% of Sum Insured for Pre- and Post-Hospitalisation combined"
+   ]
+  },
+  {
+   "id": "p06d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "room and ICU limits",
+   "q": "Are there any Room Rent or ICU charge caps on my plan?",
+   "cite": [
+    "C.I.1",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "2%"
+    ],
+    [
+     "5000"
+    ],
+    [
+     "5%"
+    ],
+    [
+     "10000"
+    ]
+   ],
+   "basis": [
+    "up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day",
+    "expenses up to 5% of sum insured subject to maximum of Rs. 10,000/- per day"
+   ]
+  },
+  {
+   "id": "p06i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "room and ICU limits",
+   "q": "Are there any Room Rent or ICU charge caps on my plan?",
+   "cite": [
+    "4.1",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "2%"
+    ],
+    [
+     "5000"
+    ],
+    [
+     "5%"
+    ],
+    [
+     "10000"
+    ]
+   ],
+   "basis": [
+    "up to 2% of the sum insured subject to maximum of Rs.5000/- per day",
+    "expenses up to 5% of sum insured subject to maximum of Rs.10,000/- per day"
+   ]
+  },
+  {
+   "id": "p06u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "room and ICU limits, no rupee cap",
+   "q": "Are there any Room Rent or ICU charge caps on my plan?",
+   "cite": [
+    "III.A.1"
+   ],
+   "must": [
+    [
+     "1%"
+    ],
+    [
+     "2%"
+    ]
+   ],
+   "basis": [
+    "up to 1% of Sum Insured per day or actual expenses whichever is less",
+    "up to 2% of Sum Insured per day or actual expenses whichever is less"
+   ]
+  },
+  {
+   "id": "p07d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "co-payment",
+   "q": "Does my policy have a Co-payment or Deductible clause?",
+   "cite": [
+    "E.II.28",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "5%"
+    ]
+   ],
+   "basis": [
+    "Each and every claim under the Policy shall be subject to a Co-payment of 5%"
+   ]
+  },
+  {
+   "id": "p07i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "co-payment",
+   "q": "Does my policy have a Co-payment or Deductible clause?",
+   "cite": [
+    "9.2",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "5%"
+    ]
+   ],
+   "basis": [
+    "Each and every claim under the Policy shall be subject to a Copayment of 5%"
+   ]
+  },
+  {
+   "id": "p07u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "no co-payment; a deductible only in an optional cover",
+   "q": "Does my policy have a Co-payment or Deductible clause?",
+   "cite": [
+    "III.B.1"
+   ],
+   "must": [
+    [
+     "daily cash"
+    ]
+   ],
+   "must_not": [
+    "5% co",
+    "5 % co"
+   ],
+   "basis": [
+    "Deductible equivalent to Daily Cash Allowance for the first 48 hours Hospitalization will be levied on each Hospitalisation during the Policy Period"
+   ]
+  },
+  {
+   "id": "p08d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "non-medical items (annexure lists)",
+   "q": "Are Non-Medical / Consumables expenses (gloves, PPE kits, syringes, etc.) covered?",
+   "cite": [
+    "C.I.7",
+    "table:List"
+   ],
+   "must": [
+    [
+     "sterili"
+    ]
+   ],
+   "basis": [
+    "placed under List-I of Annexure-A",
+    "GLOVES (Sterilized Gloves Payable / Unsterilized Gloves not payable)"
+   ]
+  },
+  {
+   "id": "p08i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "non-medical items (annexure lists): gloves not covered here",
+   "q": "Are Non-Medical / Consumables expenses (gloves, PPE kits, syringes, etc.) covered?",
+   "cite": [
+    "4.7",
+    "table:List"
+   ],
+   "must": [
+    [
+     "glove"
+    ],
+    [
+     "list i"
+    ]
+   ],
+   "basis": [
+    "placed under List-I of Annexure-A",
+    "List I – Items for which coverage is not available in the policy",
+    "ECG ELECTRODES 56 | GLOVES"
+   ]
+  },
+  {
+   "id": "p08u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "non-medical items (annexure lists)",
+   "q": "Are Non-Medical / Consumables expenses (gloves, PPE kits, syringes, etc.) covered?",
+   "cite": [
+    "table:ANNEXURE"
+   ],
+   "must": [
+    [
+     "sterili"
+    ]
+   ],
+   "basis": [
+    "Sterilized Gloves payable / unsterilized gloves not payable"
+   ]
+  },
+  {
+   "id": "p09d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "disease-wise sub-limits",
+   "q": "Are there any disease-wise sub-limits on specific treatments?",
+   "cite": [
+    "C.I.3",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "cataract"
+    ]
+   ],
+   "basis": [
+    "subject to a limit of 25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye in one policy year"
+   ]
+  },
+  {
+   "id": "p09i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "disease-wise sub-limits",
+   "q": "Are there any disease-wise sub-limits on specific treatments?",
+   "cite": [
+    "4.3",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "cataract"
+    ]
+   ],
+   "basis": [
+    "subject to a limit of 25% of Sum Insured orRs.40,000/-, whichever is lower, per each eye in one policy year"
+   ]
+  },
+  {
+   "id": "p09u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "disease-wise sub-limits, only some plans",
+   "q": "Are there any disease-wise sub-limits on specific treatments?",
+   "cite": [
+    "III.A.1.2"
+   ],
+   "must": [
+    [
+     "cataract"
+    ],
+    [
+     "70%"
+    ],
+    [
+     "gold"
+    ]
+   ],
+   "basis": [
+    "(Applicable only for Gold and Senior Citizen plans)",
+    "Up to 70% of the Sum Insured"
+   ]
+  },
+  {
+   "id": "p10d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "not in the document (a list kept elsewhere)",
+   "q": "Which hospitals in my city are part of the insurer's Cashless Network, and does \"Cashless Everywhere\" apply?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "p10i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "not in the document (a list kept elsewhere)",
+   "q": "Which hospitals in my city are part of the insurer's Cashless Network, and does \"Cashless Everywhere\" apply?",
+   "not_in_document": true,
+   "must": [
+    [
+     "website"
+    ]
+   ],
+   "basis": [
+    "List of Network Providers is available at our website"
+   ]
+  },
+  {
+   "id": "p10u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "not in the document (a list kept elsewhere)",
+   "q": "Which hospitals in my city are part of the insurer's Cashless Network, and does \"Cashless Everywhere\" apply?",
+   "not_in_document": true,
+   "must": [
+    [
+     "website",
+     "uiic.co.in"
+    ]
+   ],
+   "basis": [
+    "The updated list of network providers/PPN is available on our website"
+   ]
+  },
+  {
+   "id": "p11d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "claim procedure and time limits",
+   "q": "What is the exact process and timeline for filing both Cashless and Reimbursement claims?",
+   "cite": [
+    "E.II.28"
+   ],
+   "must": [
+    [
+     "24 hour"
+    ],
+    [
+     "48 hour"
+    ],
+    [
+     "15 day",
+     "fifteen day"
+    ]
+   ],
+   "basis": [
+    "Within 24 hours from the date of emergency hospitalization required or before the Insured Person’s discharge from Hospital, whichever is earlier",
+    "At least 48 hours prior to admission in Hospital in case of a planned Hospitalization",
+    "Within Fifteen days of date of discharge from hospital"
+   ]
+  },
+  {
+   "id": "p11i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "claim procedure and time limits",
+   "q": "What is the exact process and timeline for filing both Cashless and Reimbursement claims?",
+   "cite": [
+    "1.1",
+    "1.2"
+   ],
+   "must": [
+    [
+     "48 hour"
+    ],
+    [
+     "24 hour"
+    ],
+    [
+     "30 day"
+    ]
+   ],
+   "basis": [
+    "request pre-authorisation at least 48 hours before a planned Hospitalisation and in case of an emergency situation, within 24 hours of Hospitalisation",
+    "within 30 days of Your discharge from a Hospital"
+   ]
+  },
+  {
+   "id": "p11u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "claim procedure and time limits",
+   "q": "What is the exact process and timeline for filing both Cashless and Reimbursement claims?",
+   "cite": [
+    "V.B.5"
+   ],
+   "must": [
+    [
+     "24 hour"
+    ],
+    [
+     "48 hour"
+    ],
+    [
+     "15 day",
+     "fifteen day",
+     "15 (fifteen) day"
+    ]
+   ],
+   "basis": [
+    "Within 24 hours from the date of emergency hospitalisation required or before the Insured Person’s discharge from Hospital, whichever is earlier",
+    "At least 48 hours prior to admission in Hospital in case of a planned Hospitalisation",
+    "Within 15 (fifteen) days of date of discharge from hospital"
+   ]
+  },
+  {
+   "id": "p12d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "who processes claims",
+   "q": "Is claim processing handled by an in-house team or a Third-Party Administrator (TPA)?",
+   "cite": [
+    "E.II.28"
+   ],
+   "must": [
+    [
+     "tpa"
+    ]
+   ],
+   "basis": [
+    "Notice with full particulars shall be sent to the Company/TPA (if applicable)"
+   ]
+  },
+  {
+   "id": "p12i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "who processes claims",
+   "q": "Is claim processing handled by an in-house team or a Third-Party Administrator (TPA)?",
+   "cite": [
+    "1.2"
+   ],
+   "must": [
+    [
+     "in house"
+    ]
+   ],
+   "basis": [
+    "The above information needs to be provided to Us or Our In house claim processing team"
+   ]
+  },
+  {
+   "id": "p12u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "who processes claims, depends on what was opted",
+   "q": "Is claim processing handled by an in-house team or a Third-Party Administrator (TPA)?",
+   "cite": [
+    "V.B.5"
+   ],
+   "must": [
+    [
+     "tpa"
+    ]
+   ],
+   "basis": [
+    "Cashless facility for treatment in network hospitals only shall be available to Insured if opted for claim processing by TPA"
+   ]
+  },
+  {
+   "id": "p13d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "exclusions (a long list)",
+   "q": "What are the permanent exclusions under this policy?",
+   "cite": [
+    "D.I.4",
+    "D.I.5",
+    "D.I.6",
+    "D.I.7",
+    "D.I.8",
+    "D.I.9",
+    "D.I.10",
+    "D.I.11",
+    "D.I.12",
+    "D.I.13",
+    "D.I.14",
+    "D.I.15",
+    "D.I.16",
+    "D.I.17",
+    "D.I.18",
+    "D.II.19",
+    "D.II.20",
+    "D.II.21",
+    "D.II.22",
+    "D.II.23"
+   ],
+   "must": [
+    [
+     "investigation",
+     "evaluation",
+     "cosmetic",
+     "obesity",
+     "weight",
+     "maternity",
+     "hazardous",
+     "war",
+     "breach of law",
+     "rest cure",
+     "refractive",
+     "sterility",
+     "infertility",
+     "alcohol"
+    ]
+   ],
+   "basis": [
+    "Expenses related to any admission primarily for diagnostics and evaluation purposes"
+   ]
+  },
+  {
+   "id": "p13i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "exclusions (a long list)",
+   "q": "What are the permanent exclusions under this policy?",
+   "cite": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6",
+    "7.7",
+    "7.8",
+    "7.9",
+    "7.10",
+    "7.11",
+    "7.12",
+    "7.13",
+    "7.14",
+    "7.15",
+    "7.16",
+    "7.17",
+    "7.18",
+    "7.19",
+    "7.20",
+    "7"
+   ],
+   "must": [
+    [
+     "investigation",
+     "evaluation",
+     "cosmetic",
+     "obesity",
+     "weight",
+     "maternity",
+     "hazardous",
+     "war",
+     "breach of law",
+     "rest cure",
+     "refractive",
+     "sterility",
+     "infertility",
+     "alcohol"
+    ]
+   ],
+   "basis": [
+    "Expenses related to any admission primarily for diagnostics and evaluation purposes"
+   ]
+  },
+  {
+   "id": "p13u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "exclusions (a long list), for all plans",
+   "q": "What are the permanent exclusions under this policy?",
+   "cite": [
+    "IV.B",
+    "IV.B.4",
+    "IV.B.5",
+    "IV.B.6",
+    "IV.B.7",
+    "IV.B.8",
+    "IV.B.9",
+    "IV.B.10",
+    "IV.B.11",
+    "IV.B.12",
+    "IV.B.13",
+    "IV.B.14",
+    "IV.B.15",
+    "IV.B.16",
+    "IV.B.17",
+    "IV.B.18",
+    "IV.C.1",
+    "IV.C.2",
+    "IV.C.3",
+    "IV.C.4",
+    "IV.C.5",
+    "IV.C.6",
+    "IV.C.7",
+    "IV.C.8",
+    "IV.C.9",
+    "IV.C.10",
+    "IV.C.11",
+    "IV.C.12",
+    "IV.C.13",
+    "IV.C.14",
+    "IV.C.15",
+    "IV.C.16",
+    "IV.C.17",
+    "IV.C.18",
+    "IV.C.19"
+   ],
+   "must": [
+    [
+     "investigation",
+     "evaluation",
+     "cosmetic",
+     "obesity",
+     "weight",
+     "maternity",
+     "hazardous",
+     "war",
+     "breach of law",
+     "rest cure",
+     "refractive",
+     "sterility",
+     "infertility",
+     "alcohol"
+    ]
+   ],
+   "basis": [
+    "Standard Permanent Exclusions (Applicable for ALL Plans)"
+   ]
+  },
+  {
+   "id": "p14d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "bonus, reduced after a claim",
+   "q": "How does the No Claim Bonus (NCB) or Super NCB work, and does a claim reduce it?",
+   "cite": [
+    "C.II",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "5%"
+    ],
+    [
+     "50%"
+    ],
+    [
+     "reduce"
+    ]
+   ],
+   "basis": [
+    "Cumulative Bonus will be increased by 5% in respect of each claim free policy year",
+    "If a claim is made in any particular year, the cumulative bonus accrued shall be reduced at the same rate at which it has accrued"
+   ]
+  },
+  {
+   "id": "p14i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "bonus, not tied to claims",
+   "q": "How does the No Claim Bonus (NCB) or Super NCB work, and does a claim reduce it?",
+   "cite": [
+    "4.8",
+    "table:TABLE OF BENEFITS"
+   ],
+   "must": [
+    [
+     "5%"
+    ],
+    [
+     "50%"
+    ]
+   ],
+   "must_not": [
+    "reduced at the same rate"
+   ],
+   "basis": [
+    "Loyalty Bonus will be increased by 5% provided the policy is renewed with the company without a break subject to maximum of 50% of the sum insured under the current policy year"
+   ]
+  },
+  {
+   "id": "p14u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "not in the document (no bonus rate)",
+   "q": "How does the No Claim Bonus (NCB) or Super NCB work, and does a claim reduce it?",
+   "not_in_document": true,
+   "must_not": [
+    "5%"
+   ],
+   "basis": [
+    "with all the accrued continuity benefits such as cumulative bonus"
+   ]
+  },
+  {
+   "id": "p15d",
+   "by": "Animesh",
+   "doc": "digit-arogya-sanjeevani",
+   "kind": "renewal, portability, free look",
+   "q": "What are the terms for Lifelong Renewability, Portability, and Free-Look Cancellation?",
+   "cite": [
+    "E.I.9",
+    "E.I.8",
+    "E.I.12"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "30",
+     "thirty"
+    ],
+    [
+     "port"
+    ]
+   ],
+   "basis": [
+    "The policy shall ordinarily be renewable except on grounds of fraud, misrepresentation by the insured person",
+    "free look period of thirty(30)from date of receipt of the policy document",
+    "A Policyholder has the choice to port his/ her policies from one Insurer to another"
+   ]
+  },
+  {
+   "id": "p15i",
+   "by": "Animesh",
+   "doc": "icici-arogya-sanjeevani",
+   "kind": "renewal, portability, free look",
+   "q": "What are the terms for Lifelong Renewability, Portability, and Free-Look Cancellation?",
+   "cite": [
+    "10.16",
+    "10.15",
+    "10.19"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "30 day"
+    ],
+    [
+     "port"
+    ]
+   ],
+   "basis": [
+    "The policy shall ordinarily be renewable except on ground of established fraud",
+    "The insured has the choice to port his / her policies from one Insurer to another",
+    "shall be provided a free look period of 30 days beginning from the date of receipt of policy document"
+   ]
+  },
+  {
+   "id": "p15u",
+   "by": "Animesh",
+   "doc": "uiic-individual-health",
+   "kind": "renewal, portability, free look (15 days here)",
+   "q": "What are the terms for Lifelong Renewability, Portability, and Free-Look Cancellation?",
+   "cite": [
+    "V.A.15",
+    "V.A.12",
+    "V.A.7"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "15 day"
+    ],
+    [
+     "port"
+    ]
+   ],
+   "must_not": [
+    "free look period of 30",
+    "30 day free look",
+    "30 days free look"
+   ],
+   "basis": [
+    "The policy shall ordinarily be renewable except on grounds of fraud or misrepresentation by the Insured Person",
+    "free look period of 15 days from date of receipt of the policy document",
+    "The Insured Person will have the option to port the policy to other Insurers"
+   ]
+  }
+ ]
+}

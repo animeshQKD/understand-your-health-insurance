@@ -1,0 +1,322 @@
+{
+ "about": "A short check of three wordings whose reading was checked on 2026-11-30 and that had not been asked questions (New India Mediclaim, HDFC ERGO Medisure Super Top Up): 5 plain questions each, written by Claude from the wordings' own clauses, to see that answers find and cite the right clause numbers before the wordings are listed. Not held out: written by the same assistant that wrote the app. Asked on 2026-12-01: 10 of 10 passed (check, cites, facts). The five for Niva Bupa ReAssure 3.0 (r01n to r05n) were removed the same day: Niva Bupa had replaced the wording with a new version, numbered differently, before they were asked. On 2026-12-02 five were added for National Insurance's National Mediclaim Policy (r16i to r20i, UIN NICHLIP25036V082425), written by Claude from its clauses after its reading was fixed that day: the room rent and post-hospitalisation rows of its sub-limits table (3.1, 3.8), a disease from each side of its two-column list of waiting periods (4.2) and the claim intimation table (6.17.1). They test the fixes, so they are not held out either. After their first run (2026-12-03) r17i also needs \"cardiac\", and the topic check counts the passages of one clause as one (r18i's only failure was a false alarm of that check). On the second run r18i failed for that reason, so must_not was removed from r17i and r18i.",
+ "held_out": false,
+ "questions": [
+  {
+   "id": "r06i",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "newindia-mediclaim",
+   "kind": "pre-existing disease waiting period",
+   "q": "What is the waiting period for pre-existing diseases?",
+   "cite": [
+    "4.1"
+   ],
+   "must": [
+    [
+     "36 months",
+     "3 years",
+     "three years"
+    ]
+   ],
+   "basis": [
+    "Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage"
+   ]
+  },
+  {
+   "id": "r07i",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "newindia-mediclaim",
+   "kind": "30-day waiting period",
+   "q": "Is an illness in the first month of the policy covered?",
+   "cite": [
+    "4.3"
+   ],
+   "must": [
+    [
+     "30 days",
+     "thirty days"
+    ],
+    [
+     "accident"
+    ]
+   ],
+   "basis": [
+    "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident"
+   ]
+  },
+  {
+   "id": "r08i",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "newindia-mediclaim",
+   "kind": "cataract limit",
+   "q": "Is there a limit on what is paid for cataract surgery?",
+   "cite": [
+    "3.3"
+   ],
+   "must": [
+    [
+     "20%"
+    ]
+   ],
+   "basis": [
+    "Our liability for payment of any claim relating to Cataract, for each eye, shall not exceed 20% of the Sum Insured"
+   ]
+  },
+  {
+   "id": "r09i",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "newindia-mediclaim",
+   "kind": "co-payment for treatment in a higher zone",
+   "q": "Do I pay part of the claim if I take treatment in a city of a higher zone than mine?",
+   "cite": [
+    "5.29"
+   ],
+   "must": [
+    [
+     "20%",
+     "80%"
+    ]
+   ],
+   "basis": [
+    "Co-payment of 20% will be applicable only, if the insured opts the lower zone and gets treated in the higher zone"
+   ]
+  },
+  {
+   "id": "r10i",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "newindia-mediclaim",
+   "kind": "room rent defined",
+   "q": "What does the policy mean by room rent?",
+   "cite": [
+    "2.43"
+   ],
+   "must": [
+    [
+     "room and boarding"
+    ]
+   ],
+   "basis": [
+    "ROOM RENT means the amount charged by a Hospital towards Room and Boarding expense"
+   ]
+  },
+  {
+   "id": "r11h",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "hdfcergo-medisure-super-top-up",
+   "kind": "pre-existing disease waiting period",
+   "q": "What is the waiting period for pre-existing diseases?",
+   "cite": [
+    "D.1"
+   ],
+   "must": [
+    [
+     "36 months",
+     "3 years",
+     "three years"
+    ]
+   ],
+   "basis": [
+    "Expenses related to the treatment of a pre-existing disease (PED) and its direct complications shall be excluded until the expiry of 36 months of continuous coverage"
+   ]
+  },
+  {
+   "id": "r12h",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "hdfcergo-medisure-super-top-up",
+   "kind": "30-day waiting period",
+   "q": "Is an illness in the first month of the policy covered?",
+   "cite": [
+    "D.3"
+   ],
+   "must": [
+    [
+     "30 days",
+     "thirty days"
+    ],
+    [
+     "accident"
+    ]
+   ],
+   "basis": [
+    "Expenses related to the treatment of any illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident"
+   ]
+  },
+  {
+   "id": "r13h",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "hdfcergo-medisure-super-top-up",
+   "kind": "cataract in the specified disease list",
+   "q": "Is cataract surgery covered from the start of the policy?",
+   "cite": [
+    "D.2"
+   ],
+   "must": [
+    [
+     "24 months",
+     "2 years",
+     "two years"
+    ]
+   ],
+   "basis": [
+    "Expenses related to the treatment of the listed Conditions, surgeries/treatments shall be excluded until the expiry of 24 months of continuous coverage",
+    "Cataract"
+   ]
+  },
+  {
+   "id": "r14h",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "hdfcergo-medisure-super-top-up",
+   "kind": "aggregate deductible of a super top-up",
+   "q": "When does the insurer start paying a claim under this policy?",
+   "cite": [
+    "A"
+   ],
+   "must": [
+    [
+     "deductible"
+    ]
+   ],
+   "basis": [
+    "The liability of the Company to pay the admissible Claim under that Policy Year will commence only once Aggregate Deductible has been exhausted"
+   ]
+  },
+  {
+   "id": "r15h",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "hdfcergo-medisure-super-top-up",
+   "kind": "room rent defined",
+   "q": "What does the policy mean by room rent?",
+   "cite": [
+    "Def. 42"
+   ],
+   "must": [
+    [
+     "room and boarding"
+    ]
+   ],
+   "basis": [
+    "Room Rent means the amount charged by a Hospital towards Room and Boarding expenses"
+   ]
+  },
+  {
+   "id": "r16i",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "nic-national-mediclaim",
+   "kind": "room rent limit per day, in the sub-limits table",
+   "q": "How much room rent per day does the policy pay?",
+   "cite": [
+    "3.1"
+   ],
+   "must": [
+    [
+     "1%"
+    ],
+    [
+     "10,000"
+    ]
+   ],
+   "basis": [
+    "Room Rent per day shall be payable up to 1% of Sum Insured subject to max of ₹ 10,000 per day"
+   ]
+  },
+  {
+   "id": "r17i",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "nic-national-mediclaim",
+   "kind": "cardiac conditions: 90-day list, printed in the right column",
+   "q": "Is treatment for a heart condition covered from the first day of the policy?",
+   "cite": [
+    "4.2"
+   ],
+   "must": [
+    [
+     "90 days",
+     "ninety"
+    ],
+    [
+     "cardiac"
+    ]
+   ],
+   "basis": [
+    "i. 90 Days Waiting Period (Life style conditions namely)",
+    "c. Cardiac conditions"
+   ],
+   "note": "2026-12-03: \"cardiac\" added after the first run, whose answer passed on \"ninety\" but named hypertension, not the list's \"c. Cardiac conditions\". 2026-12-03: must_not removed after the second run: an answer that quotes 4.2 a), \"90 days/ one year/ two year/ three years\", failed it though right (r18i)."
+  },
+  {
+   "id": "r18i",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "nic-national-mediclaim",
+   "kind": "hernia: two-year list, after a list title split from its items before",
+   "q": "How long must I wait before hernia surgery is covered?",
+   "cite": [
+    "4.2"
+   ],
+   "must": [
+    [
+     "two years",
+     "2 years",
+     "24 months"
+    ]
+   ],
+   "basis": [
+    "iii. Two years Waiting Period",
+    "e. Hernia"
+   ],
+   "note": "2026-12-03: must_not removed after the second run: an answer that quotes 4.2 a), \"90 days/ one year/ two year/ three years\", failed it though right (r18i)."
+  },
+  {
+   "id": "r19i",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "nic-national-mediclaim",
+   "kind": "post-hospitalisation period, in the sub-limits table",
+   "q": "For how many days after discharge are medical expenses covered?",
+   "cite": [
+    "3.8"
+   ],
+   "must": [
+    [
+     "60",
+     "sixty"
+    ]
+   ],
+   "basis": [
+    "Up to sixty (60) days immediately after the Insured Person is discharged"
+   ]
+  },
+  {
+   "id": "r20i",
+   "by": "Claude",
+   "group": "reading check",
+   "doc": "nic-national-mediclaim",
+   "kind": "claim intimation for an emergency admission",
+   "q": "I was admitted to hospital in an emergency. By when must I inform the insurer?",
+   "cite": [
+    "6.17.1"
+   ],
+   "must": [
+    [
+     "24 hours",
+     "twenty four"
+    ]
+   ],
+   "basis": [
+    "Within twenty four (24) hours of the Insured Person’s admission"
+   ]
+  }
+ ]
+}

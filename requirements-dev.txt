@@ -1,0 +1,8 @@
+# development and tests only (never installed on the Space)
+-r requirements.txt
+pytest
+rich>=13                   # hf_models.py's table
+langchain-ollama>=1.1      # the run-it-yourself path (USE_OLLAMA=1)
+httpx
+# langchain-google-genai is NOT installed: Gemini's free tier must not see users' documents (see llm.py).
+# For development on public documents only: pip install langchain-google-genai, then ALLOW_GEMINI=1.

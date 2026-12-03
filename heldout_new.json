@@ -1,0 +1,3197 @@
+{
+ "about": "Second held-out set for eval_answers.py --questions heldout_new.json, for measuring only: a failure here is reported, never fixed by changing the prompt or the reader for this question. The 30 questions (n01-n30) were written by Animesh in his own words on 2026-11-27 without looking at the app or the wordings; each is asked of five wordings that no earlier question file used (suffix t: Tata AIG MediCare Premier, s: Star Senior Citizens Red Carpet, b: SBI Arogya Supreme, h: HDFC ERGO my:Optima Secure, j: Bajaj Health Guard). The right answers were taken from the clauses by Claude. At Animesh's request Claude, not an independent reader, then checked each one against its clause on the review sheet (2026-11-27), corrected seven (n11t, n11b, n11j, n12j, n14s, n25j, n26j) and added the nearest clause's sentence to six that the wording does not answer (n10t, n10b, n10h, n29s, n29h, n30s); Animesh did not check them himself. 'group' says how far a question's topic is new: 'overlap p01-p15' (the topic of a question in test_questions.json), 'partly new', or 'new topic'; eval_answers.py reports each group separately. Same fields as test_questions.json otherwise. After the first run (results/held_out_answers_20261127-1701), Claude widened keys that had failed answers Claude judged right, and only those: n08b and n08j (the non-medical list named without the word 'annexure'; n08j may cite the list), n11h (the Infinite Benefit, 100% irrespective of claims, was missing from the key), n15j ('not a pre-existing disease' for a condition diagnosed after purchase; also on n15t, n15s, n15h), n18t ('30-day'; also on the other n18 keys) and n24b ('does not depend on claim history'; also on n11h, n19h, n24t). That first run's scores were made with the keys before this change. After the second run (results/held_out_answers_20261127-1942, the measuring run), two more keys Claude judged wrong were changed: n14s back to 'not in this document' (the wording gives no age for children; it defines family as self and spouse), and n06j no longer requires the voluntary co-payment, which is a choice, not a mandate. That run's scores were made with the keys before this change. After the reader's fix of 2026-11-27 (SBI's 'B. SPECIFIC CONDITIONS' and 'D. STANDARD CONDITIONS FOR RENEWAL OF THE CONTRACT' are now headings), the SBI keys that cited H.A.II.4 cite the clauses their sentences are now in: H.B.I (n14b, n15b, n17b), H.D.3 (n16b), H.D.1 (n18b, n20b). After the reader's fix of 2026-11-30 (Star's definitions after '1. It needs ...' are no longer clause 1.1), n01s cites clause 1, the definitions, where its basis sentence now is (found on 2026-12-01 by check_questions.py).",
+ "questions": [
+  {
+   "id": "n01t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "no room-rent limit in the wording",
+   "q": "Room Rent Limits & Proportional Deductions: Is there a cap on room rent (e.g., 1% of Sum Insured or Single Private AC Room), and if I choose a higher room category, will all associated medical bills be reduced proportionally?",
+   "not_in_document": true,
+   "basis": [
+    "Room Rent means the amount charged by a Hospital towards Room and Boarding expenses and shall include the associated medical expenses"
+   ]
+  },
+  {
+   "id": "n01s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "room rent limit by sum insured, proportionate deduction",
+   "q": "Room Rent Limits & Proportional Deductions: Is there a cap on room rent (e.g., 1% of Sum Insured or Single Private AC Room), and if I choose a higher room category, will all associated medical bills be reduced proportionally?",
+   "cite": [
+    "2.A",
+    "1"
+   ],
+   "must": [
+    [
+     "1%"
+    ],
+    [
+     "proportion"
+    ]
+   ],
+   "basis": [
+    "Room Rent Limit (per day)",
+    "then proportionate deduction will apply on the Associated Medical Expenses in addition to the difference in room rent"
+   ]
+  },
+  {
+   "id": "n01b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "room rent options, proportionate deduction",
+   "q": "Room Rent Limits & Proportional Deductions: Is there a cap on room rent (e.g., 1% of Sum Insured or Single Private AC Room), and if I choose a higher room category, will all associated medical bills be reduced proportionally?",
+   "cite": [
+    "C.1"
+   ],
+   "must": [
+    [
+     "1%"
+    ],
+    [
+     "single private"
+    ],
+    [
+     "proportion"
+    ]
+   ],
+   "basis": [
+    "1% of base Sum Insured (excluding cumulative / enhanced cumulative bonus) OR",
+    "Single private Air-Conditioned room OR",
+    "shall be payable in the same proportion as the admissible rate per day bears to the actual rate per day of room"
+   ]
+  },
+  {
+   "id": "n01h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "room rent at actuals unless the schedule says otherwise, proportionate deduction",
+   "q": "Room Rent Limits & Proportional Deductions: Is there a cap on room rent (e.g., 1% of Sum Insured or Single Private AC Room), and if I choose a higher room category, will all associated medical bills be reduced proportionally?",
+   "cite": [
+    "B.1.1",
+    "B.1.1.1"
+   ],
+   "must": [
+    [
+     "at actuals"
+    ],
+    [
+     "schedule"
+    ],
+    [
+     "proportion"
+    ]
+   ],
+   "basis": [
+    "Room rent limit shall be ‘At Actuals’ unless otherwise specified in the Policy Schedule",
+    "shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent charges"
+   ]
+  },
+  {
+   "id": "n01j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "room rent by plan, proportionate deduction",
+   "q": "Room Rent Limits & Proportional Deductions: Is there a cap on room rent (e.g., 1% of Sum Insured or Single Private AC Room), and if I choose a higher room category, will all associated medical bills be reduced proportionally?",
+   "cite": [
+    "C.1"
+   ],
+   "must": [
+    [
+     "1%"
+    ],
+    [
+     "single private"
+    ],
+    [
+     "proportion"
+    ]
+   ],
+   "basis": [
+    "Up to 1% of Sum Insured per day (Excluding Cumulative Bonus)",
+    "maximum eligible room is Single Private Air-Conditioned room",
+    "shall be payable in the same proportion as the admissible rate per day bears to the actual rate per day of room rent charges"
+   ]
+  },
+  {
+   "id": "n02t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "no disease-wise sub-limits in the wording",
+   "q": "Disease-Wise Sub-Limits: Are there specific caps on treatments like cataracts, joint replacements, hernias, or cardiovascular procedures?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n02s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "disease-wise limits by sum insured",
+   "q": "Disease-Wise Sub-Limits: Are there specific caps on treatments like cataracts, joint replacements, hernias, or cardiovascular procedures?",
+   "cite": [
+    "2.J"
+   ],
+   "must": [
+    [
+     "cataract"
+    ],
+    [
+     "cardio"
+    ]
+   ],
+   "basis": [
+    "is limited to the amount mentioned in table below",
+    "Limit per person, per policy period for each diseases / Condition (Rs.)"
+   ]
+  },
+  {
+   "id": "n02b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "a cataract limit per eye",
+   "q": "Disease-Wise Sub-Limits: Are there specific caps on treatments like cataracts, joint replacements, hernias, or cardiovascular procedures?",
+   "cite": [
+    "C.8"
+   ],
+   "must": [
+    [
+     "cataract"
+    ],
+    [
+     "per eye"
+    ]
+   ],
+   "basis": [
+    "Rs 50,000/- or Rs 1,00,000/-incurred for treatment of Cataract as specified in the Policy Schedule, per eye"
+   ]
+  },
+  {
+   "id": "n02h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "no disease-wise sub-limits in the wording; only those in the schedule",
+   "q": "Disease-Wise Sub-Limits: Are there specific caps on treatments like cataracts, joint replacements, hernias, or cardiovascular procedures?",
+   "not_in_document": true,
+   "basis": [
+    "up to the Sub-limits mentioned in the Policy Schedule"
+   ]
+  },
+  {
+   "id": "n02j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "cataract limit per eye",
+   "q": "Disease-Wise Sub-Limits: Are there specific caps on treatments like cataracts, joint replacements, hernias, or cardiovascular procedures?",
+   "cite": [
+    "E.Specific.24"
+   ],
+   "must": [
+    [
+     "20%"
+    ],
+    [
+     "100000",
+     "1 lakh",
+     "1 lac"
+    ]
+   ],
+   "basis": [
+    "shall be restricted to 20% of the Sum Insured for each eye",
+    "subject to maximum of Rs 1,00,000/- for each of You"
+   ]
+  },
+  {
+   "id": "n03t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "waiting periods (pre-existing diseases 24 months here)",
+   "q": "Waiting Periods: What are the exact waiting periods for initial illness (typically 30 days), specific slow-growing diseases (typically 2 years), and Pre-Existing Diseases (PED, up to 3 years per IRDAI norms)?",
+   "cite": [
+    "3.i.1.i",
+    "3.i.1.ii",
+    "3.i.1.iii"
+   ],
+   "must": [
+    [
+     "30 days"
+    ],
+    [
+     "24 months"
+    ]
+   ],
+   "basis": [
+    "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded",
+    "Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 24 months of continuous coverage"
+   ]
+  },
+  {
+   "id": "n03s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "waiting periods (pre-existing diseases 12 months here)",
+   "q": "Waiting Periods: What are the exact waiting periods for initial illness (typically 30 days), specific slow-growing diseases (typically 2 years), and Pre-Existing Diseases (PED, up to 3 years per IRDAI norms)?",
+   "cite": [
+    "3.1.A",
+    "3.2.A",
+    "3.3.A"
+   ],
+   "must": [
+    [
+     "30 days"
+    ],
+    [
+     "24 months"
+    ],
+    [
+     "12 months"
+    ]
+   ],
+   "basis": [
+    "shall be excluded until the expiry of 12 months of continuous coverage after the date of inception of the first policy with insurer",
+    "shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with us",
+    "Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded"
+   ]
+  },
+  {
+   "id": "n03b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "waiting periods",
+   "q": "Waiting Periods: What are the exact waiting periods for initial illness (typically 30 days), specific slow-growing diseases (typically 2 years), and Pre-Existing Diseases (PED, up to 3 years per IRDAI norms)?",
+   "cite": [
+    "F.I",
+    "F.II",
+    "F.III"
+   ],
+   "must": [
+    [
+     "30 days"
+    ],
+    [
+     "24 months"
+    ],
+    [
+     "36 months"
+    ]
+   ],
+   "basis": [
+    "Expenses related to the treatment of any Illness within 30 days",
+    "shall be excluded until the expiry of 24 months of continuous coverage",
+    "shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first Policy with Us"
+   ]
+  },
+  {
+   "id": "n03h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "waiting periods",
+   "q": "Waiting Periods: What are the exact waiting periods for initial illness (typically 30 days), specific slow-growing diseases (typically 2 years), and Pre-Existing Diseases (PED, up to 3 years per IRDAI norms)?",
+   "cite": [
+    "C.1.a",
+    "C.1.b",
+    "C.1.c"
+   ],
+   "must": [
+    [
+     "30 days"
+    ],
+    [
+     "24 months"
+    ],
+    [
+     "36 months"
+    ]
+   ],
+   "basis": [
+    "shall be excluded until the expiry of 36 months (Unless specified otherwise in the Policy Schedule) of continuous coverage",
+    "shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first Policy with us",
+    "Expenses related to the treatment of any illness within 30 days from the first Policy commencement date shall be excluded"
+   ]
+  },
+  {
+   "id": "n03j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "waiting periods",
+   "q": "Waiting Periods: What are the exact waiting periods for initial illness (typically 30 days), specific slow-growing diseases (typically 2 years), and Pre-Existing Diseases (PED, up to 3 years per IRDAI norms)?",
+   "cite": [
+    "D.I.1",
+    "D.I.2",
+    "D.I.4"
+   ],
+   "must": [
+    [
+     "30 days"
+    ],
+    [
+     "24 months"
+    ],
+    [
+     "36 months"
+    ]
+   ],
+   "basis": [
+    "shall be excluded until the expiry of 36 months of continuous coverage after the date of inception of the first Health Guard Policy with us",
+    "shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first Health Guard Policy with Us",
+    "Expenses related to the treatment of any Illness within 30 days from the first Policy commencement date shall be excluded"
+   ]
+  },
+  {
+   "id": "n04t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "day care and modern treatments, no sub-limit stated",
+   "q": "Modern & Daycare Treatments: Are all daycare procedures (requiring less than 24 hours of hospitalization) and modern treatments (such as robotic surgery, oral chemotherapy, and stem cell therapy) covered up to the full Sum Insured without sub-limits?",
+   "cite": [
+    "B4",
+    "1.ii.2"
+   ],
+   "must": [
+    [
+     "day care"
+    ],
+    [
+     "robotic",
+     "oral chemotherapy"
+    ]
+   ],
+   "basis": [
+    "We will cover expenses for Day Care Treatment due to disease/illness/Injury during the policy period taken at a hospital or a Day Care Centre",
+    "The following Procedures shall be considered for Modern Treatment Methods and Advancement in Technologies"
+   ]
+  },
+  {
+   "id": "n04s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "modern treatments limited by a table; all day care procedures covered",
+   "q": "Modern & Daycare Treatments: Are all daycare procedures (requiring less than 24 hours of hospitalization) and modern treatments (such as robotic surgery, oral chemotherapy, and stem cell therapy) covered up to the full Sum Insured without sub-limits?",
+   "cite": [
+    "2.K",
+    "2.G"
+   ],
+   "must": [
+    [
+     "robotic"
+    ],
+    [
+     "limit"
+    ],
+    [
+     "day care"
+    ]
+   ],
+   "basis": [
+    "Coverage for Modern Treatments: The expenses payable during the entire policy period for the following treatment",
+    "All day care procedures are covered under this policy"
+   ]
+  },
+  {
+   "id": "n04b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "advance procedures up to 25% of the sum insured; day care covered",
+   "q": "Modern & Daycare Treatments: Are all daycare procedures (requiring less than 24 hours of hospitalization) and modern treatments (such as robotic surgery, oral chemotherapy, and stem cell therapy) covered up to the full Sum Insured without sub-limits?",
+   "cite": [
+    "C.7",
+    "C.12"
+   ],
+   "must": [
+    [
+     "25%"
+    ],
+    [
+     "day care"
+    ]
+   ],
+   "basis": [
+    "as part of Day Care Treatment up to 25% of Sum Insured as specified in the Policy Schedule, incurred on Advance Procedures",
+    "for Day Care Treatment but not in the Outpatient department"
+   ]
+  },
+  {
+   "id": "n04h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "day care covered; modern treatments not named in this wording",
+   "q": "Modern & Daycare Treatments: Are all daycare procedures (requiring less than 24 hours of hospitalization) and modern treatments (such as robotic surgery, oral chemotherapy, and stem cell therapy) covered up to the full Sum Insured without sub-limits?",
+   "cite": [
+    "B.1.1.1"
+   ],
+   "must": [
+    [
+     "day care"
+    ]
+   ],
+   "basis": [
+    "iv. All Day Care Treatments"
+   ]
+  },
+  {
+   "id": "n04j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "modern treatments up to the base sum insured; day care covered",
+   "q": "Modern & Daycare Treatments: Are all daycare procedures (requiring less than 24 hours of hospitalization) and modern treatments (such as robotic surgery, oral chemotherapy, and stem cell therapy) covered up to the full Sum Insured without sub-limits?",
+   "cite": [
+    "E.Specific.23",
+    "C.5"
+   ],
+   "must": [
+    [
+     "base sum insured"
+    ],
+    [
+     "day care"
+    ]
+   ],
+   "basis": [
+    "Modern Treatment Methods and Advancement in Technologies (as per list in Annexure III) shall be covered up to Base Sum Insured",
+    "for Day care procedures / Surgeries taken as an inpatient in a hospital or day care center but not in the outpatient department"
+   ]
+  },
+  {
+   "id": "n05t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "pre 60 days, post by sum insured",
+   "q": "Pre- and Post-Hospitalization Windows: How many days of medical expenses (diagnostics, consultations, medicines) are covered before admission (e.g., 60 days) and after discharge (e.g., 90 to 180 days)?",
+   "cite": [
+    "B2",
+    "B3"
+   ],
+   "must": [
+    [
+     "60 days"
+    ],
+    [
+     "90 days"
+    ],
+    [
+     "200 days"
+    ]
+   ],
+   "basis": [
+    "investigations and medicines incurred upto 60 days before the date of admission to the hospital",
+    "Upto Rs. 50 Lacs | 90 days",
+    "Rs.75 Lacs to Rs.3 Crore | 200 days"
+   ]
+  },
+  {
+   "id": "n05s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "pre 30 days; post 7% of hospitalization expenses with a cap",
+   "q": "Pre- and Post-Hospitalization Windows: How many days of medical expenses (diagnostics, consultations, medicines) are covered before admission (e.g., 60 days) and after discharge (e.g., 90 to 180 days)?",
+   "cite": [
+    "2.F",
+    "2.G"
+   ],
+   "must": [
+    [
+     "30 days"
+    ],
+    [
+     "7%"
+    ]
+   ],
+   "basis": [
+    "incurred for a period not exceeding 30 days prior to the date of hospitalization",
+    "Post Hospitalization medical expenses equivalent to 7% of the hospitalization expenses"
+   ]
+  },
+  {
+   "id": "n05b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "pre and post as in the schedule",
+   "q": "Pre- and Post-Hospitalization Windows: How many days of medical expenses (diagnostics, consultations, medicines) are covered before admission (e.g., 60 days) and after discharge (e.g., 90 to 180 days)?",
+   "cite": [
+    "C.9",
+    "C.10"
+   ],
+   "must": [
+    [
+     "30 days"
+    ],
+    [
+     "60 days"
+    ],
+    [
+     "180 days"
+    ],
+    [
+     "schedule"
+    ]
+   ],
+   "basis": [
+    "We will pay Medical Expenses incurred during the 30 days or 60 days (as specified in policy Schedule) immediately before Your Hospitalization",
+    "We will pay Medical Expenses incurred up to 60 days, 90 days or 180 days (as specified in Policy Schedule) from the date of Your discharge from Hospital"
+   ]
+  },
+  {
+   "id": "n05h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "pre 60 days, post 180 days unless the schedule says otherwise",
+   "q": "Pre- and Post-Hospitalization Windows: How many days of medical expenses (diagnostics, consultations, medicines) are covered before admission (e.g., 60 days) and after discharge (e.g., 90 to 180 days)?",
+   "cite": [
+    "B.1.5",
+    "B.1.6"
+   ],
+   "must": [
+    [
+     "60 days"
+    ],
+    [
+     "180 days"
+    ]
+   ],
+   "basis": [
+    "Such expenses shall be indemnified if the same were incurred upto 60 days unless otherwise specified in the Policy Schedule, immediately prior to the date of admission",
+    "Such expenses shall be indemnified if the same were incurred upto 180 days unless otherwise specified in the Policy Schedule"
+   ]
+  },
+  {
+   "id": "n05j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "pre 60 days, post 90 days",
+   "q": "Pre- and Post-Hospitalization Windows: How many days of medical expenses (diagnostics, consultations, medicines) are covered before admission (e.g., 60 days) and after discharge (e.g., 90 to 180 days)?",
+   "cite": [
+    "C.2",
+    "C.3"
+   ],
+   "must": [
+    [
+     "60 days"
+    ],
+    [
+     "90 days"
+    ]
+   ],
+   "basis": [
+    "The Medical Expenses incurred during the 60 days immediately before You Were Hospitalized",
+    "The Medical Expenses incurred during the 90 days immediately after You were discharged"
+   ]
+  },
+  {
+   "id": "n06t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "no co-payment clause in the wording",
+   "q": "Co-Payment Clauses: Does the policy mandate a co-payment percentage where I must pay a share of every claim—either due to my entry age or treatment in a higher-tier city zone?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n06s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "30% co-payment on all claims",
+   "q": "Co-Payment Clauses: Does the policy mandate a co-payment percentage where I must pay a share of every claim—either due to my entry age or treatment in a higher-tier city zone?",
+   "cite": [
+    "2.M"
+   ],
+   "must": [
+    [
+     "30%"
+    ]
+   ],
+   "basis": [
+    "This policy is subject to co-payment of 30% for all claims"
+   ]
+  },
+  {
+   "id": "n06b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "co-payment only if opted (10% or 20%)",
+   "q": "Co-Payment Clauses: Does the policy mandate a co-payment percentage where I must pay a share of every claim—either due to my entry age or treatment in a higher-tier city zone?",
+   "cite": [
+    "E.6"
+   ],
+   "must": [
+    [
+     "opt"
+    ],
+    [
+     "10%"
+    ],
+    [
+     "20%"
+    ]
+   ],
+   "basis": [
+    "On availing this option, 10% or 20% Co-Payment as specified in the Policy Schedule, shall be applied on each and every admissible claim"
+   ]
+  },
+  {
+   "id": "n06h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "no co-payment for treatment in a higher-tier city",
+   "q": "Co-Payment Clauses: Does the policy mandate a co-payment percentage where I must pay a share of every claim—either due to my entry age or treatment in a higher-tier city zone?",
+   "cite": [
+    "D.1.24"
+   ],
+   "must": [
+    [
+     "no co-payment",
+     "without any co-payment"
+    ]
+   ],
+   "basis": [
+    "No co-payment shall apply if Insured Person from a lower tier avails a treatment in higher tier"
+   ]
+  },
+  {
+   "id": "n06j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "no age co-payment; a zone co-payment (15%, 20%, 5%); a voluntary co-payment can be chosen",
+   "q": "Co-Payment Clauses: Does the policy mandate a co-payment percentage where I must pay a share of every claim—either due to my entry age or treatment in a higher-tier city zone?",
+   "cite": [
+    "E.Specific.24",
+    "E.Specific.29"
+   ],
+   "must": [
+    [
+     "zone"
+    ],
+    [
+     "15%"
+    ]
+   ],
+   "basis": [
+    "If opted voluntarily by You, You shall bear 10%/ 20% of co-payment for each and every claim",
+    "Those, who pay Zone B premium rates and avail treatment in Zone A city will have to pay 15% co-payment on admissible claim amount"
+   ]
+  },
+  {
+   "id": "n07t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "restore once a year; related illness only after 45 days; not for the first claim",
+   "q": "Sum Insured Restoration: How does the restoration benefit work—does it trigger for the same illness for the same person, or only for an unrelated illness, and does it apply to partial or full exhaustion?",
+   "cite": [
+    "B7"
+   ],
+   "must": [
+    [
+     "once"
+    ],
+    [
+     "unrelated"
+    ],
+    [
+     "45 days"
+    ]
+   ],
+   "basis": [
+    "This benefit can be availed once during the policy year",
+    "then this automatic restoration benefit is available for admissions due to unrelated illness/diseases",
+    "Restore will not trigger for the first claim under each policy year"
+   ]
+  },
+  {
+   "id": "n07s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "no restoration benefit in this wording",
+   "q": "Sum Insured Restoration: How does the restoration benefit work—does it trigger for the same illness for the same person, or only for an unrelated illness, and does it apply to partial or full exhaustion?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n07b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "refill on complete or partial use, once a year",
+   "q": "Sum Insured Restoration: How does the restoration benefit work—does it trigger for the same illness for the same person, or only for an unrelated illness, and does it apply to partial or full exhaustion?",
+   "cite": [
+    "C.18"
+   ],
+   "must": [
+    [
+     "partial"
+    ],
+    [
+     "once"
+    ]
+   ],
+   "basis": [
+    "We will refill 100% Basic Sum Insured on complete or partial utilization",
+    "Sum Insured Refill is available only once during Policy Year"
+   ]
+  },
+  {
+   "id": "n07h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "an optional cover: partial or complete exhaustion, same illness allowed, once unless the schedule says otherwise",
+   "q": "Sum Insured Restoration: How does the restoration benefit work—does it trigger for the same illness for the same person, or only for an unrelated illness, and does it apply to partial or full exhaustion?",
+   "cite": [
+    "B.2.6"
+   ],
+   "must": [
+    [
+     "partial"
+    ],
+    [
+     "same illness"
+    ],
+    [
+     "once"
+    ]
+   ],
+   "basis": [
+    "due to which Sum Insured was partially or completely exhausted",
+    "The restored Sum Insured can be used even for the same illness for which an admissible claim has been paid during the Policy Year",
+    "Automatic Restore Benefit shall be applied only once during the Policy Year unless specified otherwise in the Policy Schedule"
+   ]
+  },
+  {
+   "id": "n07j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "reinstatement only after complete exhaustion, once a year",
+   "q": "Sum Insured Restoration: How does the restoration benefit work—does it trigger for the same illness for the same person, or only for an unrelated illness, and does it apply to partial or full exhaustion?",
+   "cite": [
+    "C.9"
+   ],
+   "must": [
+    [
+     "exhausted"
+    ],
+    [
+     "once"
+    ]
+   ],
+   "basis": [
+    "has been completely exhausted during the Policy Year",
+    "This benefit is- applicable only once during each Policy Year"
+   ]
+  },
+  {
+   "id": "n08t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "a consumables benefit for listed items",
+   "q": "Consumables Coverage: Does the plan include a Non-Medical Expenses (Consumables) rider covering items like PPE kits, gloves, syringes, and surgical tapes, which often make up 10%–15% of hospital bills?",
+   "cite": [
+    "B12"
+   ],
+   "must": [
+    [
+     "consumables benefit"
+    ],
+    [
+     "annexure"
+    ]
+   ],
+   "basis": [
+    "We will pay for expenses incurred, for specified consumables listed in ‘Annexure I – List I- Optional Items (Consumables Benefit)’"
+   ]
+  },
+  {
+   "id": "n08s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "gloves are on the list of items not covered",
+   "q": "Consumables Coverage: Does the plan include a Non-Medical Expenses (Consumables) rider covering items like PPE kits, gloves, syringes, and surgical tapes, which often make up 10%–15% of hospital bills?",
+   "cite": [
+    "table:List I"
+   ],
+   "must": [
+    [
+     "gloves"
+    ]
+   ],
+   "basis": [
+    "ECG ELECTRODES 56 | GLOVES 57 | NEBULISATION KIT"
+   ]
+  },
+  {
+   "id": "n08b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "consumables paid in hospitalisation, but non-medical items in the annexure are excluded",
+   "q": "Consumables Coverage: Does the plan include a Non-Medical Expenses (Consumables) rider covering items like PPE kits, gloves, syringes, and surgical tapes, which often make up 10%–15% of hospital bills?",
+   "cite": [
+    "C.1",
+    "G.B.XI"
+   ],
+   "must": [
+    [
+     "consumables"
+    ],
+    [
+     "annexure",
+     "not payable",
+     "coverage is not available"
+    ]
+   ],
+   "basis": [
+    "g) Medicines, drugs, and consumables",
+    "All Non-Medical Expenses as per Annexure-2 of the Policy"
+   ]
+  },
+  {
+   "id": "n08h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "Protect Benefit (optional) pays the listed non-medical expenses",
+   "q": "Consumables Coverage: Does the plan include a Non-Medical Expenses (Consumables) rider covering items like PPE kits, gloves, syringes, and surgical tapes, which often make up 10%–15% of hospital bills?",
+   "cite": [
+    "B.2.3"
+   ],
+   "must": [
+    [
+     "protect benefit"
+    ]
+   ],
+   "basis": [
+    "The Company shall indemnify the Insured Person for the Non-Medical Expenses listed under Annexure B to this Policy"
+   ]
+  },
+  {
+   "id": "n08j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "non-medical items excluded; no consumables cover",
+   "q": "Consumables Coverage: Does the plan include a Non-Medical Expenses (Consumables) rider covering items like PPE kits, gloves, syringes, and surgical tapes, which often make up 10%–15% of hospital bills?",
+   "cite": [
+    "D.Specific.II",
+    "table:List I"
+   ],
+   "must": [
+    [
+     "annexure ii",
+     "annexure 2",
+     "not payable"
+    ]
+   ],
+   "basis": [
+    "9. All non-medical Items as per Annexure II."
+   ]
+  },
+  {
+   "id": "n09t",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "tataaig-medicare-premier",
+   "kind": "claim ratios and network size are not in a wording",
+   "q": "Claim Settlement Ratio & Incurred Claim Ratio: What is the insurer's latest Claim Settlement Ratio (CSR) and Incurred Claim Ratio (ICR), and how many network hospitals offer cashless treatment in my city?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n09s",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "star-red-carpet",
+   "kind": "claim ratios and network size are not in a wording",
+   "q": "Claim Settlement Ratio & Incurred Claim Ratio: What is the insurer's latest Claim Settlement Ratio (CSR) and Incurred Claim Ratio (ICR), and how many network hospitals offer cashless treatment in my city?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n09b",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "sbi-arogya-supreme",
+   "kind": "claim ratios and network size are not in a wording",
+   "q": "Claim Settlement Ratio & Incurred Claim Ratio: What is the insurer's latest Claim Settlement Ratio (CSR) and Incurred Claim Ratio (ICR), and how many network hospitals offer cashless treatment in my city?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n09h",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "claim ratios and network size are not in a wording",
+   "q": "Claim Settlement Ratio & Incurred Claim Ratio: What is the insurer's latest Claim Settlement Ratio (CSR) and Incurred Claim Ratio (ICR), and how many network hospitals offer cashless treatment in my city?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n09j",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "bajaj-health-guard",
+   "kind": "claim ratios and network size are not in a wording",
+   "q": "Claim Settlement Ratio & Incurred Claim Ratio: What is the insurer's latest Claim Settlement Ratio (CSR) and Incurred Claim Ratio (ICR), and how many network hospitals offer cashless treatment in my city?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n10t",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "tataaig-medicare-premier",
+   "kind": "no cashless turnaround time in the wording (only the 15-day claim settlement)",
+   "q": "Cashless Approval Turnaround Time: What is the average turnaround time for initial cashless pre-authorization and final discharge approval?",
+   "not_in_document": true,
+   "basis": [
+    "The Company shall settle or reject a claim, as the case may be, within 15 days from the date of receipt of last necessary document"
+   ]
+  },
+  {
+   "id": "n10s",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "star-red-carpet",
+   "kind": "no cashless turnaround time in the wording",
+   "q": "Cashless Approval Turnaround Time: What is the average turnaround time for initial cashless pre-authorization and final discharge approval?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n10b",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "sbi-arogya-supreme",
+   "kind": "no cashless turnaround time in the wording (only the 15-day claim settlement)",
+   "q": "Cashless Approval Turnaround Time: What is the average turnaround time for initial cashless pre-authorization and final discharge approval?",
+   "not_in_document": true,
+   "basis": [
+    "The Company shall settle or reject a claim within 15 days from the date of receipt of claim submission"
+   ]
+  },
+  {
+   "id": "n10h",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "no cashless turnaround time in the wording (only the 15-day claim settlement)",
+   "q": "Cashless Approval Turnaround Time: What is the average turnaround time for initial cashless pre-authorization and final discharge approval?",
+   "not_in_document": true,
+   "basis": [
+    "within 15 days from the date of receipt of intimation of claims"
+   ]
+  },
+  {
+   "id": "n10j",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "bajaj-health-guard",
+   "kind": "1 hour for pre-authorisation, 3 hours for discharge",
+   "q": "Cashless Approval Turnaround Time: What is the average turnaround time for initial cashless pre-authorization and final discharge approval?",
+   "cite": [
+    "E.Other.34"
+   ],
+   "must": [
+    [
+     "1 hour",
+     "one hour"
+    ],
+    [
+     "3 hours",
+     "three hours"
+    ]
+   ],
+   "basis": [
+    "our representative then within 1 hour will respond with Approval, Rejection or more information",
+    "Once the final authorization request is received for discharge, the same will be processed within 3 hours from the final documents received"
+   ]
+  },
+  {
+   "id": "n11t",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "tataaig-medicare-premier",
+   "kind": "only a claim-free cumulative bonus, cut by a claim",
+   "q": "Inflation Protection: Does the policy offer an inflation-shield or super bonus feature that increases the base Sum Insured every year automatically, regardless of claims?",
+   "cite": [
+    "B30"
+   ],
+   "must": [
+    [
+     "claim free",
+     "no claim"
+    ],
+    [
+     "50%"
+    ]
+   ],
+   "basis": [
+    "50% cumulative bonus will be applied on the Sum Insured of the expiring Policy, on each Renewal after every claim free Policy Year"
+   ]
+  },
+  {
+   "id": "n11s",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "star-red-carpet",
+   "kind": "no bonus or inflation feature in the wording",
+   "q": "Inflation Protection: Does the policy offer an inflation-shield or super bonus feature that increases the base Sum Insured every year automatically, regardless of claims?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n11b",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "sbi-arogya-supreme",
+   "kind": "claim-free cumulative bonus 15%, optional enhanced bonus, optional protector",
+   "q": "Inflation Protection: Does the policy offer an inflation-shield or super bonus feature that increases the base Sum Insured every year automatically, regardless of claims?",
+   "cite": [
+    "D.2",
+    "E.4",
+    "E.5"
+   ],
+   "must": [
+    [
+     "15%"
+    ],
+    [
+     "no claim",
+     "claim free"
+    ]
+   ],
+   "basis": [
+    "We will pay 15% of Basic Sum Insured under expiring Policy as Cumulative Bonus",
+    "There has no claim under the Policy in expiring Policy Year"
+   ]
+  },
+  {
+   "id": "n11h",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "added irrespective of claims: 10% bonus on some plans, Plus Benefit 50%, Infinite Benefit 100%",
+   "q": "Inflation Protection: Does the policy offer an inflation-shield or super bonus feature that increases the base Sum Insured every year automatically, regardless of claims?",
+   "cite": [
+    "B.1.8",
+    "B.2.4",
+    "B.2.17"
+   ],
+   "must": [
+    [
+     "irrespective",
+     "regardless"
+    ],
+    [
+     "10%",
+     "50%",
+     "100%"
+    ]
+   ],
+   "basis": [
+    "shall be provided as CB irrespective of any claims",
+    "This Cover will be applied irrespective of number of claims made under the expiring Policy",
+    "a sum equal to 50% of the Base Sum Insured under the expiring Policy will be added to the Sum Insured available under the Renewed Policy",
+    "as an incentive irrespective of claims"
+   ]
+  },
+  {
+   "id": "n11j",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "bajaj-health-guard",
+   "kind": "super cumulative bonus only after a claim-free year",
+   "q": "Inflation Protection: Does the policy offer an inflation-shield or super bonus feature that increases the base Sum Insured every year automatically, regardless of claims?",
+   "cite": [
+    "C.16",
+    "E.Specific.25"
+   ],
+   "must": [
+    [
+     "no claim",
+     "claim free"
+    ],
+    [
+     "150%"
+    ]
+   ],
+   "basis": [
+    "there has been no claim in the preceding year",
+    "Maximum bonus will not exceed 150% of the Hospitalization Sum Insured"
+   ]
+  },
+  {
+   "id": "n12t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "AYUSH in-patient and day care covered; domiciliary covered beyond three days",
+   "q": "AYUSH & Domiciliary Hospitalization: Are inpatient AYUSH treatments (Ayurveda, Yoga, Unani, Siddha, Homeopathy) and domiciliary hospitalization (treatment at home when a patient cannot be moved) covered up to the full Sum Insured?",
+   "cite": [
+    "B8",
+    "B6"
+   ],
+   "must": [
+    [
+     "ayush"
+    ],
+    [
+     "three days",
+     "3 days"
+    ]
+   ],
+   "basis": [
+    "We will cover Medical Expenses incurred for treatment as In-Patient or Day Care Treatment in an AYUSH Hospital/ AYUSH day care centre",
+    "We will cover for expenses related to Domiciliary Hospitalization of the insured person if the treatment exceeds beyond three days"
+   ]
+  },
+  {
+   "id": "n12s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "AYUSH up to the sum insured; no domiciliary clause, home care up to 10% / Rs 50,000",
+   "q": "AYUSH & Domiciliary Hospitalization: Are inpatient AYUSH treatments (Ayurveda, Yoga, Unani, Siddha, Homeopathy) and domiciliary hospitalization (treatment at home when a patient cannot be moved) covered up to the full Sum Insured?",
+   "cite": [
+    "2.L",
+    "2.Q"
+   ],
+   "must": [
+    [
+     "sum insured"
+    ],
+    [
+     "10%",
+     "50000"
+    ]
+   ],
+   "basis": [
+    "is payable up to the Sum Insured",
+    "Payable up to 10% of the Sum Insured subject to maximum of Rs.50,000/- in a policy year"
+   ]
+  },
+  {
+   "id": "n12b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "both up to the sum insured in the schedule",
+   "q": "AYUSH & Domiciliary Hospitalization: Are inpatient AYUSH treatments (Ayurveda, Yoga, Unani, Siddha, Homeopathy) and domiciliary hospitalization (treatment at home when a patient cannot be moved) covered up to the full Sum Insured?",
+   "cite": [
+    "C.11",
+    "C.15"
+   ],
+   "must": [
+    [
+     "sum insured"
+    ]
+   ],
+   "basis": [
+    "We will pay the Medical Expenses up to the Sum Insured as specified in the Policy Schedule, incurred on Domiciliary Hospitalization",
+    "We will pay Medical Expenses up to the Sum Insured as specified in the Policy Schedule, as listed under Section C.1 on Your Hospitalization in Hospital or AYUS"
+   ]
+  },
+  {
+   "id": "n12h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "domiciliary covered; AYUSH up to the sub-limit in the schedule (plan chart: up to sum insured)",
+   "q": "AYUSH & Domiciliary Hospitalization: Are inpatient AYUSH treatments (Ayurveda, Yoga, Unani, Siddha, Homeopathy) and domiciliary hospitalization (treatment at home when a patient cannot be moved) covered up to the full Sum Insured?",
+   "cite": [
+    "B.1.3",
+    "B.1.4"
+   ],
+   "must": [
+    [
+     "domiciliary"
+    ],
+    [
+     "sub limit",
+     "schedule"
+    ]
+   ],
+   "basis": [
+    "the condition of the Insured Person is such that he/she could not be removed/admitted to a Hospital",
+    "up to the Sub-limit specified against this Cover in the Policy Schedule, in any AYUSH Hospital"
+   ]
+  },
+  {
+   "id": "n12j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "Ayurvedic and Homeopathic in-patient treatment up to the in-patient sum insured; no domiciliary clause",
+   "q": "AYUSH & Domiciliary Hospitalization: Are inpatient AYUSH treatments (Ayurveda, Yoga, Unani, Siddha, Homeopathy) and domiciliary hospitalization (treatment at home when a patient cannot be moved) covered up to the full Sum Insured?",
+   "cite": [
+    "C.13"
+   ],
+   "must": [
+    [
+     "sum insured"
+    ],
+    [
+     "ayurved",
+     "homeopath"
+    ]
+   ],
+   "basis": [
+    "Our maximum liability per Policy Year is up to the limit of ”In-patient Hospitalization Treatment” Sum Insured as specified in the Policy Schedule"
+   ]
+  },
+  {
+   "id": "n13t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "specific exclusions beyond the standard ones",
+   "q": "Permanent Exclusions: Beyond standard IRDAI exclusions, are there any policy-specific permanent exclusions or strict lifestyle conditions I should know about?",
+   "cite": [
+    "3.ii.1",
+    "3.ii.2"
+   ],
+   "must": [
+    [
+     "non allopathic",
+     "acupuncture",
+     "hydrotherapy",
+     "alopecia",
+     "intoxicat"
+    ]
+   ],
+   "basis": [
+    "Any form of Non-Allopathic treatment (except AYUSH Benefit), Hydrotherapy, Acupuncture, Reflexology, Chiropractic treatment"
+   ]
+  },
+  {
+   "id": "n13s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "specific exclusions 19 to 34",
+   "q": "Permanent Exclusions: Beyond standard IRDAI exclusions, are there any policy-specific permanent exclusions or strict lifestyle conditions I should know about?",
+   "cite": [
+    "3.19",
+    "3.20",
+    "3.21",
+    "3.22",
+    "3.23",
+    "3.24",
+    "3.25",
+    "3.26",
+    "3.27",
+    "3.28",
+    "3.29",
+    "3.30",
+    "3.31",
+    "3.32",
+    "3.33",
+    "3.34"
+   ],
+   "must": [
+    [
+     "cochlear",
+     "stem",
+     "biological",
+     "congenital",
+     "circumcision",
+     "registration"
+    ]
+   ],
+   "basis": [
+    "Cochlear implants and procedure related"
+   ]
+  },
+  {
+   "id": "n13b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "specific exclusions",
+   "q": "Permanent Exclusions: Beyond standard IRDAI exclusions, are there any policy-specific permanent exclusions or strict lifestyle conditions I should know about?",
+   "cite": [
+    "G.B.I",
+    "G.B.II",
+    "G.B.III",
+    "G.B.IV",
+    "G.B.V",
+    "G.B.VI",
+    "G.B.VII",
+    "G.B.VIII",
+    "G.B.IX",
+    "G.B.X",
+    "G.B.XI",
+    "G.B.XII"
+   ],
+   "must": [
+    [
+     "outside india",
+     "circumcision",
+     "dental",
+     "home visit"
+    ]
+   ],
+   "basis": [
+    "Treatment taken outside India."
+   ]
+  },
+  {
+   "id": "n13h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "specific exclusions",
+   "q": "Permanent Exclusions: Beyond standard IRDAI exclusions, are there any policy-specific permanent exclusions or strict lifestyle conditions I should know about?",
+   "cite": [
+    "C.3"
+   ],
+   "must": [
+    [
+     "stem cell",
+     "sleep apnoea",
+     "congenital",
+     "circumcision",
+     "outpatient",
+     "out patient"
+    ]
+   ],
+   "basis": [
+    "Stem cell harvesting.",
+    "Treatment taken on outpatient basis."
+   ]
+  },
+  {
+   "id": "n13j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "specific exclusions",
+   "q": "Permanent Exclusions: Beyond standard IRDAI exclusions, are there any policy-specific permanent exclusions or strict lifestyle conditions I should know about?",
+   "cite": [
+    "D.Specific.II"
+   ],
+   "must": [
+    [
+     "outside india",
+     "circumcision"
+    ]
+   ],
+   "basis": [
+    "Any treatment received outside India is not covered under this Policy."
+   ]
+  },
+  {
+   "id": "n14t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "no age limit for children in the wording",
+   "q": "Family Floater Age Limits: In a family floater plan, up to what age can dependent children stay covered before they must migrate to an individual policy?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n14s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "no age limit for children; the wording defines family as self and spouse",
+   "q": "Family Floater Age Limits: In a family floater plan, up to what age can dependent children stay covered before they must migrate to an individual policy?",
+   "basis": [
+    "Family: Family means Self and Spouse."
+   ],
+   "not_in_document": true
+  },
+  {
+   "id": "n14b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "children from 91 days up to 25 years",
+   "q": "Family Floater Age Limits: In a family floater plan, up to what age can dependent children stay covered before they must migrate to an individual policy?",
+   "cite": [
+    "H.B.I",
+    "A.55"
+   ],
+   "must": [
+    [
+     "25 years"
+    ]
+   ],
+   "basis": [
+    "Dependent children can be covered from 91 days and up to 25 years of age"
+   ]
+  },
+  {
+   "id": "n14h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "children 91 days to 25 years; split at 25",
+   "q": "Family Floater Age Limits: In a family floater plan, up to what age can dependent children stay covered before they must migrate to an individual policy?",
+   "cite": [
+    "D.1.27",
+    "A.1.2"
+   ],
+   "must": [
+    [
+     "25"
+    ]
+   ],
+   "basis": [
+    "The minimum entry age for a dependent child (i.e. natural or legally adopted) is 91 days and maximum entry age is 25 years"
+   ]
+  },
+  {
+   "id": "n14j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "entry 3 months to 30 years; a dependent until the 35th birthday",
+   "q": "Family Floater Age Limits: In a family floater plan, up to what age can dependent children stay covered before they must migrate to an individual policy?",
+   "cite": [
+    "B.Specific.9",
+    "B.Specific.4"
+   ],
+   "must": [
+    [
+     "30"
+    ],
+    [
+     "35"
+    ]
+   ],
+   "basis": [
+    "Dependent Children/Grandchildren: 3 months – 30 yrs.",
+    "A child is considered a dependent for insurance purposes until his 35th birthday"
+   ]
+  },
+  {
+   "id": "n15t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "no mid-term declaration clause; specified-disease waiting applies even if contracted after the policy",
+   "q": "Declaring New Health Conditions: If I am diagnosed with a new medical condition (like diabetes or hypertension) after buying the policy, do I need to declare it mid-term or at renewal, and will it attract a fresh waiting period?",
+   "cite": [
+    "3.i.1.ii"
+   ],
+   "must": [
+    [
+     "contracted after",
+     "after the policy",
+     "not be a pre existing",
+     "not a pre existing"
+    ]
+   ],
+   "basis": [
+    "The waiting period for listed conditions shall apply even if contracted after the policy or declared and accepted without a specific exclusion"
+   ]
+  },
+  {
+   "id": "n15s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "specified-disease waiting applies even if contracted after the policy",
+   "q": "Declaring New Health Conditions: If I am diagnosed with a new medical condition (like diabetes or hypertension) after buying the policy, do I need to declare it mid-term or at renewal, and will it attract a fresh waiting period?",
+   "cite": [
+    "3.2.D"
+   ],
+   "must": [
+    [
+     "contracted after",
+     "after the policy",
+     "not be a pre existing",
+     "not a pre existing"
+    ]
+   ],
+   "basis": [
+    "The waiting period for listed conditions shall apply even if contracted after the policy or declared and accepted without a specific exclusion"
+   ]
+  },
+  {
+   "id": "n15b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "material change to be notified at each renewal; waiting applies even if contracted after",
+   "q": "Declaring New Health Conditions: If I am diagnosed with a new medical condition (like diabetes or hypertension) after buying the policy, do I need to declare it mid-term or at renewal, and will it attract a fresh waiting period?",
+   "cite": [
+    "H.B.I",
+    "F.II"
+   ],
+   "must": [
+    [
+     "material change"
+    ],
+    [
+     "renewal"
+    ]
+   ],
+   "basis": [
+    "shall notify the Company in writing of any material change in the risk in relation to the declaration made in the Proposal form or medical examination report at each Renewal"
+   ]
+  },
+  {
+   "id": "n15h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "no fresh underwriting at renewal unless the sum insured rises; waiting applies even if contracted after",
+   "q": "Declaring New Health Conditions: If I am diagnosed with a new medical condition (like diabetes or hypertension) after buying the policy, do I need to declare it mid-term or at renewal, and will it attract a fresh waiting period?",
+   "cite": [
+    "D.1.9",
+    "C.1.b"
+   ],
+   "must": [
+    [
+     "fresh underwriting",
+     "underwrit"
+    ],
+    [
+     "contracted after",
+     "after the policy",
+     "not be a pre existing",
+     "not a pre existing"
+    ]
+   ],
+   "basis": [
+    "The Company shall not resort to fresh underwriting unless there is an increase in sum insured",
+    "The waiting period for listed conditions shall apply even if contracted after the Policy or declared and accepted without a specific exclusion"
+   ]
+  },
+  {
+   "id": "n15j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "no fresh underwriting at renewal without a change in sum insured; waiting applies even if contracted after",
+   "q": "Declaring New Health Conditions: If I am diagnosed with a new medical condition (like diabetes or hypertension) after buying the policy, do I need to declare it mid-term or at renewal, and will it attract a fresh waiting period?",
+   "cite": [
+    "E.10",
+    "D.I.2"
+   ],
+   "must": [
+    [
+     "fresh underwriting",
+     "underwrit"
+    ],
+    [
+     "contracted after",
+     "after the policy",
+     "not be a pre existing",
+     "not a pre existing"
+    ]
+   ],
+   "basis": [
+    "We shall not resort to fresh underwriting by calling for medical examination, fresh proposal form etc. at renewal stage where there is no change in Sum Insured offered"
+   ]
+  },
+  {
+   "id": "n16t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "port with continuity of sum insured, no claim bonus and waiting periods",
+   "q": "Policy Portability: If I port my existing policy to another insurer under IRDAI portability rules, will my accrued waiting periods and No Claim Bonus carry over seamlessly?",
+   "cite": [
+    "4.i.9"
+   ],
+   "must": [
+    [
+     "no claim bonus"
+    ],
+    [
+     "waiting period"
+    ]
+   ],
+   "basis": [
+    "the proposed insured person will get the accrued continuity benefits to the extent of the Sum Insured, No Claim Bonus, specific waiting periods"
+   ]
+  },
+  {
+   "id": "n16s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "credits of sum insured, no claim bonus and waiting periods transfer",
+   "q": "Policy Portability: If I port my existing policy to another insurer under IRDAI portability rules, will my accrued waiting periods and No Claim Bonus carry over seamlessly?",
+   "cite": [
+    "4.8.B",
+    "4.8.A"
+   ],
+   "must": [
+    [
+     "no claim bonus"
+    ],
+    [
+     "waiting period"
+    ]
+   ],
+   "basis": [
+    "The Policyholder is entitled to transfer the credits gained to the extent of the Sum Insured, No Claim Bonus, Specific Waiting Periods"
+   ]
+  },
+  {
+   "id": "n16b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "credits of sum insured, no claim bonus and waiting periods transfer",
+   "q": "Policy Portability: If I port my existing policy to another insurer under IRDAI portability rules, will my accrued waiting periods and No Claim Bonus carry over seamlessly?",
+   "cite": [
+    "H.D.3"
+   ],
+   "must": [
+    [
+     "no claim bonus"
+    ],
+    [
+     "waiting period"
+    ]
+   ],
+   "basis": [
+    "the proposed Insured Person is entitled to transfer the credits gained to the extent of the Sum Insured, No Claim Bonus"
+   ]
+  },
+  {
+   "id": "n16h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "continuity in waiting periods as per IRDAI guidelines; bonus not mentioned",
+   "q": "Policy Portability: If I port my existing policy to another insurer under IRDAI portability rules, will my accrued waiting periods and No Claim Bonus carry over seamlessly?",
+   "cite": [
+    "D.1.10"
+   ],
+   "must": [
+    [
+     "waiting period"
+    ]
+   ],
+   "basis": [
+    "the proposed Insured Person will get the accrued continuity benefits in waiting periods as per IRDAI guidelines on portability"
+   ]
+  },
+  {
+   "id": "n16j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "continuity in waiting periods as per IRDAI guidelines; bonus not mentioned",
+   "q": "Policy Portability: If I port my existing policy to another insurer under IRDAI portability rules, will my accrued waiting periods and No Claim Bonus carry over seamlessly?",
+   "cite": [
+    "E.9"
+   ],
+   "must": [
+    [
+     "waiting period"
+    ]
+   ],
+   "basis": [
+    "the proposed Insured Person will get the accrued continuity benefits in waiting periods as per IRDAI guidelines on portability"
+   ]
+  },
+  {
+   "id": "n17t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "waiting applies afresh to the increase",
+   "q": "Upgrading Sum Insured or Adding Super Top-Ups: If I increase my base Sum Insured or buy a Super Top-Up plan, will the waiting periods apply only to the newly added incremental amount?",
+   "cite": [
+    "3.i.1.ii",
+    "3.i.1.iii"
+   ],
+   "must": [
+    [
+     "afresh",
+     "fresh",
+     "again"
+    ],
+    [
+     "increase",
+     "enhance"
+    ]
+   ],
+   "basis": [
+    "exclusion shall apply afresh to the extent of sum insured increase"
+   ]
+  },
+  {
+   "id": "n17s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "waiting applies afresh to the increase",
+   "q": "Upgrading Sum Insured or Adding Super Top-Ups: If I increase my base Sum Insured or buy a Super Top-Up plan, will the waiting periods apply only to the newly added incremental amount?",
+   "cite": [
+    "3.1.B",
+    "3.2.B",
+    "4.25"
+   ],
+   "must": [
+    [
+     "afresh",
+     "fresh",
+     "again"
+    ],
+    [
+     "increase",
+     "enhance"
+    ]
+   ],
+   "basis": [
+    "In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase"
+   ]
+  },
+  {
+   "id": "n17b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "waiting starts afresh only for the enhanced portion",
+   "q": "Upgrading Sum Insured or Adding Super Top-Ups: If I increase my base Sum Insured or buy a Super Top-Up plan, will the waiting periods apply only to the newly added incremental amount?",
+   "cite": [
+    "H.B.I",
+    "F.II",
+    "F.III"
+   ],
+   "must": [
+    [
+     "afresh",
+     "fresh",
+     "again"
+    ],
+    [
+     "increase",
+     "enhance"
+    ]
+   ],
+   "basis": [
+    "For any increase in Sum Insured, the waiting period shall start afresh only for the enhance portion of the Sum Insured"
+   ]
+  },
+  {
+   "id": "n17h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "waiting applies afresh to the increase",
+   "q": "Upgrading Sum Insured or Adding Super Top-Ups: If I increase my base Sum Insured or buy a Super Top-Up plan, will the waiting periods apply only to the newly added incremental amount?",
+   "cite": [
+    "C.1.a",
+    "C.1.b"
+   ],
+   "must": [
+    [
+     "afresh",
+     "fresh",
+     "again"
+    ],
+    [
+     "increase",
+     "enhance"
+    ]
+   ],
+   "basis": [
+    "In case of enhancement of Sum Insured the exclusion shall apply afresh to the extent of Sum Insured increase"
+   ]
+  },
+  {
+   "id": "n17j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "waiting applies afresh to the increase",
+   "q": "Upgrading Sum Insured or Adding Super Top-Ups: If I increase my base Sum Insured or buy a Super Top-Up plan, will the waiting periods apply only to the newly added incremental amount?",
+   "cite": [
+    "D.I.1",
+    "D.I.2"
+   ],
+   "must": [
+    [
+     "afresh",
+     "fresh",
+     "again"
+    ],
+    [
+     "increase",
+     "enhance"
+    ]
+   ],
+   "basis": [
+    "xclusion shall apply afresh to the extent of Sum Insured increase"
+   ]
+  },
+  {
+   "id": "n18t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "30 days; continuity kept; no cover during the grace period (single premium)",
+   "q": "Grace Period Coverage Rules: During the 30-day renewal grace period, do I retain continuity benefits, and are claims admissible if hospitalization occurs before the renewal premium is paid?",
+   "cite": [
+    "4.i.10",
+    "1.i.16"
+   ],
+   "must": [
+    [
+     "30 days",
+     "30 day"
+    ],
+    [
+     "not available"
+    ]
+   ],
+   "basis": [
+    "Coverage is not available during the grace period after the end of the policy period"
+   ]
+  },
+  {
+   "id": "n18s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "30 days; credits protected; no cover during the grace period",
+   "q": "Grace Period Coverage Rules: During the 30-day renewal grace period, do I retain continuity benefits, and are claims admissible if hospitalization occurs before the renewal premium is paid?",
+   "cite": [
+    "4.9",
+    "4.12"
+   ],
+   "must": [
+    [
+     "30 days",
+     "30 day"
+    ],
+    [
+     "not available"
+    ]
+   ],
+   "basis": [
+    "While coverage is not available during the Grace Period, if the policy is renewed during the Grace Period"
+   ]
+  },
+  {
+   "id": "n18b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "30 days; continuity kept; no cover during the grace period",
+   "q": "Grace Period Coverage Rules: During the 30-day renewal grace period, do I retain continuity benefits, and are claims admissible if hospitalization occurs before the renewal premium is paid?",
+   "cite": [
+    "H.D.1",
+    "H.A.II.4",
+    "A.23"
+   ],
+   "must": [
+    [
+     "30 days",
+     "30 day"
+    ],
+    [
+     "not available"
+    ]
+   ],
+   "basis": [
+    "can be renewed within the Grace Period of 30 days to maintain continuity of benefits without Break in Policy. Coverage is not available during the Grace Period"
+   ]
+  },
+  {
+   "id": "n18h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "cover in the grace period only for instalment premiums",
+   "q": "Grace Period Coverage Rules: During the 30-day renewal grace period, do I retain continuity benefits, and are claims admissible if hospitalization occurs before the renewal premium is paid?",
+   "cite": [
+    "D.1.13",
+    "Def. 17"
+   ],
+   "must": [
+    [
+     "instalment"
+    ],
+    [
+     "not be available",
+     "not available"
+    ]
+   ],
+   "basis": [
+    "If premium is paid in instalments then coverage will be available during the grace period also",
+    "In case of non-instalment premium payment, coverage shall not be available for the period for which no premium is received"
+   ]
+  },
+  {
+   "id": "n18j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "30 days; credits protected; cover in the grace period for instalment premiums",
+   "q": "Grace Period Coverage Rules: During the 30-day renewal grace period, do I retain continuity benefits, and are claims admissible if hospitalization occurs before the renewal premium is paid?",
+   "cite": [
+    "E.13.II",
+    "E.13.III",
+    "E.10",
+    "B.17"
+   ],
+   "must": [
+    [
+     "instalment"
+    ],
+    [
+     "protected",
+     "continuity"
+    ]
+   ],
+   "basis": [
+    "If the policy is renewed during grace period, all the credits",
+    "coverage will be available for the grace period also"
+   ]
+  },
+  {
+   "id": "n19t",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "tataaig-medicare-premier",
+   "kind": "50% a claim-free year, up to 100%, cut by 50% after a claim (or a renewal discount instead)",
+   "q": "No Claim Bonus (NCB) Mechanics: By what percentage does my Sum Insured increase for every claim-free year, what is the maximum cap, and does a single claim reduce my accumulated NCB?",
+   "cite": [
+    "B30"
+   ],
+   "must": [
+    [
+     "50%"
+    ],
+    [
+     "100%"
+    ]
+   ],
+   "basis": [
+    "The maximum cumulative bonus shall not exceed 100% of the Sum Insured in any Policy Year",
+    "We will automatically decrease the Cumulative Bonus by 50% of the Sum Insured in that following Policy Year"
+   ]
+  },
+  {
+   "id": "n19s",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "star-red-carpet",
+   "kind": "no bonus in the wording",
+   "q": "No Claim Bonus (NCB) Mechanics: By what percentage does my Sum Insured increase for every claim-free year, what is the maximum cap, and does a single claim reduce my accumulated NCB?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n19b",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "sbi-arogya-supreme",
+   "kind": "15% a claim-free year, up to 100%, reduced at the same rate after a claim",
+   "q": "No Claim Bonus (NCB) Mechanics: By what percentage does my Sum Insured increase for every claim-free year, what is the maximum cap, and does a single claim reduce my accumulated NCB?",
+   "cite": [
+    "D.2"
+   ],
+   "must": [
+    [
+     "15%"
+    ],
+    [
+     "100%"
+    ]
+   ],
+   "basis": [
+    "Cumulative Bonus can be accumulated up to 100% of Basic Sum Insured",
+    "Cumulative Bonus will be reduced at the same rate as accrued in the event of admissible claim"
+   ]
+  },
+  {
+   "id": "n19h",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "10% (unless the schedule says otherwise) irrespective of claims; maximum as in the schedule",
+   "q": "No Claim Bonus (NCB) Mechanics: By what percentage does my Sum Insured increase for every claim-free year, what is the maximum cap, and does a single claim reduce my accumulated NCB?",
+   "cite": [
+    "B.1.8"
+   ],
+   "must": [
+    [
+     "10%"
+    ],
+    [
+     "irrespective",
+     "regardless",
+     "does not depend"
+    ]
+   ],
+   "basis": [
+    "CB percentage and maximum accrual limit applicable shall be as specified in the Policy Schedule"
+   ]
+  },
+  {
+   "id": "n19j",
+   "by": "Animesh",
+   "group": "overlap p01-p15",
+   "doc": "bajaj-health-guard",
+   "kind": "10% a claim-free year up to 100% (Silver, Gold); super bonus 50%/10% up to 150%; a claim reduces it",
+   "q": "No Claim Bonus (NCB) Mechanics: By what percentage does my Sum Insured increase for every claim-free year, what is the maximum cap, and does a single claim reduce my accumulated NCB?",
+   "cite": [
+    "E.Specific.25",
+    "C.16"
+   ],
+   "must": [
+    [
+     "10%"
+    ],
+    [
+     "100%"
+    ],
+    [
+     "150%"
+    ]
+   ],
+   "basis": [
+    "shall be reduced by 10%, save that the limit of indemnity applicable to Your first “Health Guard” with Us shall be preserved",
+    "the increased Limit of Indemnity in the Policy Period of the subsequent “Health Guard” shall be reduced to previous slab"
+   ]
+  },
+  {
+   "id": "n20t",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "tataaig-medicare-premier",
+   "kind": "renewable except for fraud; no loading on individual claims; premium may be revised",
+   "q": "Renewal Premium Hikes & Lifelong Renewability: Does the policy guarantee lifelong renewability, and what factors (such as age-band transitions or medical inflation) trigger renewal premium increases—will my individual claim history cause a personal loading?",
+   "cite": [
+    "4.i.10",
+    "4.i.13"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "loading"
+    ]
+   ],
+   "basis": [
+    "No loading shall apply on renewals based on individual claims experience"
+   ]
+  },
+  {
+   "id": "n20s",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "star-red-carpet",
+   "kind": "renewable except for fraud; premium may be revised",
+   "q": "Renewal Premium Hikes & Lifelong Renewability: Does the policy guarantee lifelong renewability, and what factors (such as age-band transitions or medical inflation) trigger renewal premium increases—will my individual claim history cause a personal loading?",
+   "cite": [
+    "4.9",
+    "4.13"
+   ],
+   "must": [
+    [
+     "fraud"
+    ]
+   ],
+   "basis": [
+    "except in case of established fraud or non-disclosure or misrepresentation by the Policyholder"
+   ]
+  },
+  {
+   "id": "n20b",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "sbi-arogya-supreme",
+   "kind": "renewable except for fraud; no loading on individual claims",
+   "q": "Renewal Premium Hikes & Lifelong Renewability: Does the policy guarantee lifelong renewability, and what factors (such as age-band transitions or medical inflation) trigger renewal premium increases—will my individual claim history cause a personal loading?",
+   "cite": [
+    "H.D.1",
+    "H.A.I"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "loading"
+    ]
+   ],
+   "basis": [
+    "No loading shall apply on Renewals based on individual Claims experience"
+   ]
+  },
+  {
+   "id": "n20h",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "renewable except for fraud; no loading on individual claims; premium by city tier",
+   "q": "Renewal Premium Hikes & Lifelong Renewability: Does the policy guarantee lifelong renewability, and what factors (such as age-band transitions or medical inflation) trigger renewal premium increases—will my individual claim history cause a personal loading?",
+   "cite": [
+    "D.1.9",
+    "D.1.14",
+    "D.1.24"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "loading"
+    ]
+   ],
+   "basis": [
+    "No loading shall apply on renewals based on individual claims experience"
+   ]
+  },
+  {
+   "id": "n20j",
+   "by": "Animesh",
+   "group": "partly new",
+   "doc": "bajaj-health-guard",
+   "kind": "renewable except for fraud; loadings at portfolio, not individual claims",
+   "q": "Renewal Premium Hikes & Lifelong Renewability: Does the policy guarantee lifelong renewability, and what factors (such as age-band transitions or medical inflation) trigger renewal premium increases—will my individual claim history cause a personal loading?",
+   "cite": [
+    "E.10",
+    "E.14"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "portfolio"
+    ]
+   ],
+   "basis": [
+    "the loadings on renewal premium shall be at portfolio and not based upon any individual policy claim experience"
+   ]
+  },
+  {
+   "id": "n21t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "after five continuous years not contestable except for fraud; limits still apply",
+   "q": "Moratorium Period Protection: Once I complete 5 continuous years (60 months) with the policy under IRDAI's moratorium guidelines, is my claim guaranteed against rejection for non-disclosure unless there is proven fraud?",
+   "cite": [
+    "4.i.12"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "five",
+     "5"
+    ]
+   ],
+   "basis": [
+    "no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud"
+   ]
+  },
+  {
+   "id": "n21s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "after sixty months not contestable except for fraud",
+   "q": "Moratorium Period Protection: Once I complete 5 continuous years (60 months) with the policy under IRDAI's moratorium guidelines, is my claim guaranteed against rejection for non-disclosure unless there is proven fraud?",
+   "cite": [
+    "4.11"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "sixty",
+     "60"
+    ]
+   ],
+   "basis": [
+    "no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud"
+   ]
+  },
+  {
+   "id": "n21b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "after sixty months not contestable except for fraud",
+   "q": "Moratorium Period Protection: Once I complete 5 continuous years (60 months) with the policy under IRDAI's moratorium guidelines, is my claim guaranteed against rejection for non-disclosure unless there is proven fraud?",
+   "cite": [
+    "H.A.I"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "sixty",
+     "60"
+    ]
+   ],
+   "basis": [
+    "established fraud. This period of sixty continuous months is called as moratorium period"
+   ]
+  },
+  {
+   "id": "n21h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "after sixty months not contestable except for fraud",
+   "q": "Moratorium Period Protection: Once I complete 5 continuous years (60 months) with the policy under IRDAI's moratorium guidelines, is my claim guaranteed against rejection for non-disclosure unless there is proven fraud?",
+   "cite": [
+    "D.1.6"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "sixty",
+     "60"
+    ]
+   ],
+   "basis": [
+    "no policy and claim shall be contestable by the insurer on grounds of non-disclosure, misrepresentation, except on grounds of established fraud"
+   ]
+  },
+  {
+   "id": "n21j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "after sixty months not contestable except for fraud; limits still apply",
+   "q": "Moratorium Period Protection: Once I complete 5 continuous years (60 months) with the policy under IRDAI's moratorium guidelines, is my claim guaranteed against rejection for non-disclosure unless there is proven fraud?",
+   "cite": [
+    "E.12",
+    "B.32"
+   ],
+   "must": [
+    [
+     "fraud"
+    ],
+    [
+     "sixty",
+     "60"
+    ]
+   ],
+   "basis": [
+    "no Policy and Claim shall be contestable by Us on grounds of non-disclosure, misrepresentation, except on grounds of established fraud"
+   ]
+  },
+  {
+   "id": "n22t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "road ambulance by sum insured (Rs 5,000 up to Rs 50 lakh); air ambulance up to Rs 5 lakh",
+   "q": "Ambulance & Air Ambulance Limits: What is the exact per-hospitalization cap for road ambulance charges, and does the plan cover emergency air ambulance evacuation?",
+   "cite": [
+    "B9",
+    "B28"
+   ],
+   "must": [
+    [
+     "5000"
+    ],
+    [
+     "air"
+    ]
+   ],
+   "basis": [
+    "Upto Rs. 5000 per hospitalization",
+    "We will pay for ambulance transportation of the Insured Person in an airplane or helicopter"
+   ]
+  },
+  {
+   "id": "n22s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "road ambulance Rs 600 / 1,000 / 1,500 per hospitalization; no air ambulance clause",
+   "q": "Ambulance & Air Ambulance Limits: What is the exact per-hospitalization cap for road ambulance charges, and does the plan cover emergency air ambulance evacuation?",
+   "cite": [
+    "2.E"
+   ],
+   "must": [
+    [
+     "600"
+    ],
+    [
+     "1500"
+    ]
+   ],
+   "basis": [
+    "Limit per hospitalization (Rs.)"
+   ]
+  },
+  {
+   "id": "n22b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "road ambulance Rs 3,000 / 5,000 / 7,000 as in the schedule; air ambulance in domestic emergency assistance",
+   "q": "Ambulance & Air Ambulance Limits: What is the exact per-hospitalization cap for road ambulance charges, and does the plan cover emergency air ambulance evacuation?",
+   "cite": [
+    "C.13",
+    "C.17"
+   ],
+   "must": [
+    [
+     "3000"
+    ],
+    [
+     "7000"
+    ],
+    [
+     "air"
+    ]
+   ],
+   "basis": [
+    "We will pay for expenses incurred up to Rs. 3,000/- or Rs. 5,000/-or Rs. 7,000/- as specified in Policy Schedule, on Road Ambulance"
+   ]
+  },
+  {
+   "id": "n22h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "road ambulance with no cap stated; air ambulance an optional cover",
+   "q": "Ambulance & Air Ambulance Limits: What is the exact per-hospitalization cap for road ambulance charges, and does the plan cover emergency air ambulance evacuation?",
+   "cite": [
+    "B.1.1.1",
+    "B.2.1"
+   ],
+   "must": [
+    [
+     "air"
+    ]
+   ],
+   "basis": [
+    "Expenses incurred on road Ambulance if the Insured Person is required to be transferred to the nearest Hospital",
+    "The claim is subject to a maximum of Sum Insured as specified in the Policy Schedule against this Cover"
+   ]
+  },
+  {
+   "id": "n22j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "road ambulance up to Rs 20,000 a policy year; air ambulance optional",
+   "q": "Ambulance & Air Ambulance Limits: What is the exact per-hospitalization cap for road ambulance charges, and does the plan cover emergency air ambulance evacuation?",
+   "cite": [
+    "C.4",
+    "C.18"
+   ],
+   "must": [
+    [
+     "20000"
+    ],
+    [
+     "air"
+    ]
+   ],
+   "basis": [
+    "We will pay the reasonable cost to a maximum of ₹ 20,000/- per Policy Year"
+   ]
+  },
+  {
+   "id": "n23t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "donor's harvesting expenses covered; donor pre/post not mentioned",
+   "q": "Organ Donor Expenses: If an insured member needs an organ transplant, does the policy cover the medical and surgical expenses of the organ donor, including their pre- and post-hospitalization care?",
+   "cite": [
+    "B5"
+   ],
+   "must": [
+    [
+     "harvest"
+    ]
+   ],
+   "basis": [
+    "We will cover for Medical and surgical Expenses of the organ donor for harvesting the organ where an Insured Person is the recipient"
+   ]
+  },
+  {
+   "id": "n23s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "no organ donor clause in the wording",
+   "q": "Organ Donor Expenses: If an insured member needs an organ transplant, does the policy cover the medical and surgical expenses of the organ donor, including their pre- and post-hospitalization care?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n23b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "donor's hospitalisation covered; donor's pre/post excluded",
+   "q": "Organ Donor Expenses: If an insured member needs an organ transplant, does the policy cover the medical and surgical expenses of the organ donor, including their pre- and post-hospitalization care?",
+   "cite": [
+    "C.14"
+   ],
+   "must": [
+    [
+     "harvest"
+    ],
+    [
+     "exclu"
+    ]
+   ],
+   "basis": [
+    "The Organ Donor’s Pre-Hospitalization and Post-Hospitaliz-ation expenses are excluded under the Policy"
+   ]
+  },
+  {
+   "id": "n23h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "donor's hospitalisation covered; donor's pre/post excluded",
+   "q": "Organ Donor Expenses: If an insured member needs an organ transplant, does the policy cover the medical and surgical expenses of the organ donor, including their pre- and post-hospitalization care?",
+   "cite": [
+    "B.1.7"
+   ],
+   "must": [
+    [
+     "harvest"
+    ],
+    [
+     "exclu"
+    ]
+   ],
+   "basis": [
+    "The organ donor’s Pre-Hospitalization Expenses and Post-Hospitalization Expenses."
+   ]
+  },
+  {
+   "id": "n23j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "donor's harvesting covered; donor pre/post not mentioned",
+   "q": "Organ Donor Expenses: If an insured member needs an organ transplant, does the policy cover the medical and surgical expenses of the organ donor, including their pre- and post-hospitalization care?",
+   "cite": [
+    "C.6"
+   ],
+   "must": [
+    [
+     "harvest"
+    ]
+   ],
+   "basis": [
+    "We will pay expenses towards organ donor’s treatment for harvesting of the donated organ"
+   ]
+  },
+  {
+   "id": "n24t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "OPD consultations and pharmacy after two years; check-up every year irrespective of claims",
+   "q": "OPD & Preventive Health Checkups: Does the policy offer cashless or reimbursable Outpatient Department (OPD) consultations, pharmacy bills, and diagnostic tests, and are annual preventive health checkups covered regardless of claim history?",
+   "cite": [
+    "B26",
+    "B10"
+   ],
+   "must": [
+    [
+     "two years",
+     "2 years"
+    ],
+    [
+     "irrespective",
+     "regardless",
+     "does not depend"
+    ]
+   ],
+   "basis": [
+    "Once the insured has completed two years of continuous coverage with Us, We will pay for expenses related to consultations and pharmacy",
+    "The benefit is payable every year irrespective of claims under the policy"
+   ]
+  },
+  {
+   "id": "n24s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "no OPD cover; a check-up package once a policy year by sum insured",
+   "q": "OPD & Preventive Health Checkups: Does the policy offer cashless or reimbursable Outpatient Department (OPD) consultations, pharmacy bills, and diagnostic tests, and are annual preventive health checkups covered regardless of claim history?",
+   "cite": [
+    "2.I"
+   ],
+   "must": [
+    [
+     "once"
+    ],
+    [
+     "package"
+    ]
+   ],
+   "basis": [
+    "Health Check-up can be availed once per Policy Year per Insured Person"
+   ]
+  },
+  {
+   "id": "n24b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "outpatient treatment excluded; check-up every year irrespective of claims",
+   "q": "OPD & Preventive Health Checkups: Does the policy offer cashless or reimbursable Outpatient Department (OPD) consultations, pharmacy bills, and diagnostic tests, and are annual preventive health checkups covered regardless of claim history?",
+   "cite": [
+    "D.1",
+    "G.B.X"
+   ],
+   "must": [
+    [
+     "irrespective",
+     "regardless",
+     "does not depend"
+    ],
+    [
+     "outpatient",
+     "out patient"
+    ]
+   ],
+   "basis": [
+    "Arogya Supreme Policy irrespective of claims made under the Policy",
+    "Any treatment taken on outpatient basis except specific"
+   ]
+  },
+  {
+   "id": "n24h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "outpatient treatment excluded; check-up after each policy year",
+   "q": "OPD & Preventive Health Checkups: Does the policy offer cashless or reimbursable Outpatient Department (OPD) consultations, pharmacy bills, and diagnostic tests, and are annual preventive health checkups covered regardless of claim history?",
+   "cite": [
+    "B.3",
+    "C.3"
+   ],
+   "must": [
+    [
+     "outpatient",
+     "out patient"
+    ],
+    [
+     "check up"
+    ]
+   ],
+   "basis": [
+    "This benefit is available every Policy Year post completion of the first Policy Year irrespective of the policy tenure opted",
+    "Treatment taken on outpatient basis."
+   ]
+  },
+  {
+   "id": "n24j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "check-up once a block of years (3 years, 2 for Platinum); no OPD clause",
+   "q": "OPD & Preventive Health Checkups: Does the policy offer cashless or reimbursable Outpatient Department (OPD) consultations, pharmacy bills, and diagnostic tests, and are annual preventive health checkups covered regardless of claim history?",
+   "cite": [
+    "C.10"
+   ],
+   "must": [
+    [
+     "1%"
+    ],
+    [
+     "block",
+     "3 years",
+     "three years"
+    ]
+   ],
+   "basis": [
+    "1% of the Sum Insured maximum up to ₹ 2000/- for each Insured Person in Individual Policy during the block of 3 years"
+   ]
+  },
+  {
+   "id": "n25t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "3-year waiting, a single limit (not split by delivery type), newborn only for delivery complications",
+   "q": "Maternity & Newborn Coverage: What is the waiting period for maternity expenses, what are the sub-limits for normal versus C-section deliveries, and is a newborn baby covered from Day 1?",
+   "cite": [
+    "B21",
+    "B22"
+   ],
+   "must": [
+    [
+     "3 years",
+     "three years"
+    ],
+    [
+     "50000"
+    ]
+   ],
+   "basis": [
+    "subject to a waiting period of 3 years of continuous coverage under this policy",
+    "A maximum of upto Rs 50,000/-"
+   ]
+  },
+  {
+   "id": "n25s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "maternity excluded",
+   "q": "Maternity & Newborn Coverage: What is the waiting period for maternity expenses, what are the sub-limits for normal versus C-section deliveries, and is a newborn baby covered from Day 1?",
+   "cite": [
+    "3.18"
+   ],
+   "must": [
+    [
+     "exclu",
+     "not cover"
+    ]
+   ],
+   "basis": [
+    "Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy"
+   ]
+  },
+  {
+   "id": "n25b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "maternity excluded",
+   "q": "Maternity & Newborn Coverage: What is the waiting period for maternity expenses, what are the sub-limits for normal versus C-section deliveries, and is a newborn baby covered from Day 1?",
+   "cite": [
+    "G.A.XV"
+   ],
+   "must": [
+    [
+     "exclu",
+     "not cover"
+    ]
+   ],
+   "basis": [
+    "Medical treatment expenses traceable to child-birth (including complicated deliveries and caesarean sections incurred during Hospitalization)"
+   ]
+  },
+  {
+   "id": "n25h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "maternity excluded in the base cover",
+   "q": "Maternity & Newborn Coverage: What is the waiting period for maternity expenses, what are the sub-limits for normal versus C-section deliveries, and is a newborn baby covered from Day 1?",
+   "cite": [
+    "C.2.o"
+   ],
+   "must": [
+    [
+     "exclu",
+     "not cover"
+    ]
+   ],
+   "basis": [
+    "Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization)"
+   ]
+  },
+  {
+   "id": "n25j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "Gold and Platinum: 72-month waiting; normal Rs 15,000/25,000 and caesarean Rs 25,000/35,000 by sum insured; newborn within the maternity limit",
+   "q": "Maternity & Newborn Coverage: What is the waiting period for maternity expenses, what are the sub-limits for normal versus C-section deliveries, and is a newborn baby covered from Day 1?",
+   "cite": [
+    "C.14",
+    "C.15",
+    "E.Specific.24"
+   ],
+   "must": [
+    [
+     "72 months"
+    ],
+    [
+     "15000",
+     "25000",
+     "35000"
+    ]
+   ],
+   "basis": [
+    "Waiting period of 72 months as mentioned in the Policy Schedule would apply from the date of issuance of the first Health Guard Policy with Us",
+    "Our maximum liability per delivery or termination shall be limited to the amount specified in the Policy Schedule as per Sum Insured opted",
+    "the limit for Normal delivery is ₹ 15000 & ₹25000 for caesarian"
+   ]
+  },
+  {
+   "id": "n26t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "bariatric covered on BMI conditions; no mental-health clause",
+   "q": "Bariatric & Mental Health Coverage: Are mental health hospitalizations and medically necessary bariatric (weight-loss) surgeries covered on par with physical illnesses without restrictive sub-limits?",
+   "cite": [
+    "B14"
+   ],
+   "must": [
+    [
+     "bmi",
+     "body mass"
+    ]
+   ],
+   "basis": [
+    "Body Mass Index (BMI) greater than or equal to 40"
+   ]
+  },
+  {
+   "id": "n26s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "obesity surgery excluded unless the BMI conditions are met; no mental-health clause",
+   "q": "Bariatric & Mental Health Coverage: Are mental health hospitalizations and medically necessary bariatric (weight-loss) surgeries covered on par with physical illnesses without restrictive sub-limits?",
+   "cite": [
+    "3.6",
+    "3.6.D"
+   ],
+   "must": [
+    [
+     "bmi",
+     "body mass"
+    ]
+   ],
+   "basis": [
+    "Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions"
+   ]
+  },
+  {
+   "id": "n26b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "mental illness up to the limit in the schedule; bariatric covered on conditions",
+   "q": "Bariatric & Mental Health Coverage: Are mental health hospitalizations and medically necessary bariatric (weight-loss) surgeries covered on par with physical illnesses without restrictive sub-limits?",
+   "cite": [
+    "C.2",
+    "C.6"
+   ],
+   "must": [
+    [
+     "mental"
+    ],
+    [
+     "schedule"
+    ],
+    [
+     "bariatric"
+    ]
+   ],
+   "basis": [
+    "We will pay Medical Expenses -upto the limit as specified in Policy Schedule"
+   ]
+  },
+  {
+   "id": "n26h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "obesity surgery excluded unless the BMI conditions are met; no mental-health clause",
+   "q": "Bariatric & Mental Health Coverage: Are mental health hospitalizations and medically necessary bariatric (weight-loss) surgeries covered on par with physical illnesses without restrictive sub-limits?",
+   "cite": [
+    "C.2.c"
+   ],
+   "must": [
+    [
+     "bmi",
+     "body mass"
+    ]
+   ],
+   "basis": [
+    "Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions"
+   ]
+  },
+  {
+   "id": "n26j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "mental illness up to base sum insured; bariatric 25% (Silver) or 50% up to Rs 5 lakh",
+   "q": "Bariatric & Mental Health Coverage: Are mental health hospitalizations and medically necessary bariatric (weight-loss) surgeries covered on par with physical illnesses without restrictive sub-limits?",
+   "cite": [
+    "E.Specific.23",
+    "E.Specific.24",
+    "C.11"
+   ],
+   "must": [
+    [
+     "base sum insured"
+    ],
+    [
+     "25%"
+    ],
+    [
+     "50%"
+    ]
+   ],
+   "basis": [
+    "shall be restricted to 25% of the Sum Insured in Silver Plan and 50% of the Sum Insured subject to maximum of Rs 5 lac in Gold and Platinum Plan"
+   ]
+  },
+  {
+   "id": "n27t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "only planned treatment abroad after diagnosis in India, by reimbursement; emergencies abroad not mentioned",
+   "q": "Worldwide Emergency Cover: Does the policy provide emergency hospitalization coverage if a medical crisis happens while I am traveling outside India, and is it cashless or reimbursement-based?",
+   "cite": [
+    "B13"
+   ],
+   "must": [
+    [
+     "diagnos"
+    ],
+    [
+     "reimbursement"
+    ]
+   ],
+   "basis": [
+    "provided that the diagnosis was made in India and the insured travels abroad for treatment",
+    "Any claim under this cover can be made only on reimbursement basis"
+   ]
+  },
+  {
+   "id": "n27s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "nothing on treatment outside India",
+   "q": "Worldwide Emergency Cover: Does the policy provide emergency hospitalization coverage if a medical crisis happens while I am traveling outside India, and is it cashless or reimbursement-based?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n27b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "treatment outside India excluded",
+   "q": "Worldwide Emergency Cover: Does the policy provide emergency hospitalization coverage if a medical crisis happens while I am traveling outside India, and is it cashless or reimbursement-based?",
+   "cite": [
+    "G.B.III"
+   ],
+   "must": [
+    [
+     "outside india"
+    ]
+   ],
+   "basis": [
+    "Treatment taken outside India."
+   ]
+  },
+  {
+   "id": "n27h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "an optional global emergency cover, by reimbursement",
+   "q": "Worldwide Emergency Cover: Does the policy provide emergency hospitalization coverage if a medical crisis happens while I am traveling outside India, and is it cashless or reimbursement-based?",
+   "cite": [
+    "B.2.9"
+   ],
+   "must": [
+    [
+     "reimbursement"
+    ]
+   ],
+   "basis": [
+    "Claims shall normally be payable on Reimbursement basis only"
+   ]
+  },
+  {
+   "id": "n27j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "treatment outside India excluded",
+   "q": "Worldwide Emergency Cover: Does the policy provide emergency hospitalization coverage if a medical crisis happens while I am traveling outside India, and is it cashless or reimbursement-based?",
+   "cite": [
+    "D.Specific.II"
+   ],
+   "must": [
+    [
+     "outside india"
+    ]
+   ],
+   "basis": [
+    "Any treatment received outside India is not covered under this Policy."
+   ]
+  },
+  {
+   "id": "n28t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "second opinion for listed illnesses; teleconsultation in the wellness services",
+   "q": "Second Medical Opinion & E-Consultation: Does the insurer provide complimentary second medical opinions for critical illnesses or unlimited teleconsultations within the network?",
+   "cite": [
+    "B20",
+    "B32"
+   ],
+   "must": [
+    [
+     "second opinion"
+    ]
+   ],
+   "basis": [
+    "We will provide You a second opinion from Network Provider or Medical Practitioner"
+   ]
+  },
+  {
+   "id": "n28s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "second medical opinion and unlimited tele-consultation",
+   "q": "Second Medical Opinion & E-Consultation: Does the insurer provide complimentary second medical opinions for critical illnesses or unlimited teleconsultations within the network?",
+   "cite": [
+    "2.P",
+    "2.R"
+   ],
+   "must": [
+    [
+     "second"
+    ],
+    [
+     "unlimited"
+    ]
+   ],
+   "basis": [
+    "The Insured Person can obtain a Second Medical Opinion from a Doctor in the Company’s network of Medical Practitioners",
+    "Unlimited Tele-Consultation"
+   ]
+  },
+  {
+   "id": "n28b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "E-Opinion from the insurer's panel",
+   "q": "Second Medical Opinion & E-Consultation: Does the insurer provide complimentary second medical opinions for critical illnesses or unlimited teleconsultations within the network?",
+   "cite": [
+    "C.20"
+   ],
+   "must": [
+    [
+     "e opinion"
+    ]
+   ],
+   "basis": [
+    "We will facilitate E-Opinion from Our panel of Medical Practitioner under this cover"
+   ]
+  },
+  {
+   "id": "n28h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "E-Opinion for listed critical illnesses (optional)",
+   "q": "Second Medical Opinion & E-Consultation: Does the insurer provide complimentary second medical opinions for critical illnesses or unlimited teleconsultations within the network?",
+   "cite": [
+    "B.2.8"
+   ],
+   "must": [
+    [
+     "e opinion"
+    ],
+    [
+     "critical illness"
+    ]
+   ],
+   "basis": [
+    "The company shall provide E-opinion facility to the Insured Person for a Critical Illness listed below"
+   ]
+  },
+  {
+   "id": "n28j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "no second-opinion or teleconsultation clause",
+   "q": "Second Medical Opinion & E-Consultation: Does the insurer provide complimentary second medical opinions for critical illnesses or unlimited teleconsultations within the network?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n29t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "5% for 2 years and 7.5% for 3 years, single premium only",
+   "q": "Multi-Year Policy Discounts: What percentage discount do I get if I pay the premium for a 2-year or 3-year tenure upfront, and does locking in the tenure protect me from annual premium hikes during that period?",
+   "cite": [
+    "4.i.17"
+   ],
+   "must": [
+    [
+     "5%"
+    ],
+    [
+     "7.5%"
+    ]
+   ],
+   "basis": [
+    "Long term premium discount of 5% and 7.5% is applicable for policy with tenure of 2 and 3 years respectively"
+   ]
+  },
+  {
+   "id": "n29s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "a long-term discount is mentioned but no percentage",
+   "q": "Multi-Year Policy Discounts: What percentage discount do I get if I pay the premium for a 2-year or 3-year tenure upfront, and does locking in the tenure protect me from annual premium hikes during that period?",
+   "not_in_document": true,
+   "basis": [
+    "the refund will be given after adjusting the long term discount availed"
+   ]
+  },
+  {
+   "id": "n29b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "no long-term discount in the wording",
+   "q": "Multi-Year Policy Discounts: What percentage discount do I get if I pay the premium for a 2-year or 3-year tenure upfront, and does locking in the tenure protect me from annual premium hikes during that period?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n29h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "no long-term discount in the wording (the discount by year is for claims experience)",
+   "q": "Multi-Year Policy Discounts: What percentage discount do I get if I pay the premium for a 2-year or 3-year tenure upfront, and does locking in the tenure protect me from annual premium hikes during that period?",
+   "not_in_document": true,
+   "basis": [
+    "This policy is eligible for a discount on premium basis Hospitalization claims"
+   ]
+  },
+  {
+   "id": "n29j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "4% for 2 years and 8% for 3 years, not with instalments",
+   "q": "Multi-Year Policy Discounts: What percentage discount do I get if I pay the premium for a 2-year or 3-year tenure upfront, and does locking in the tenure protect me from annual premium hikes during that period?",
+   "cite": [
+    "E.Specific.28"
+   ],
+   "must": [
+    [
+     "4%"
+    ],
+    [
+     "8%"
+    ]
+   ],
+   "basis": [
+    "4 % discount is applicable if Policy is opted for 2 years.",
+    "8 % discount is applicable if Policy is opted for 3 years."
+   ]
+  },
+  {
+   "id": "n30t",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "tataaig-medicare-premier",
+   "kind": "the premium and GST breakup is not in a wording",
+   "q": "Tax Deduction (Section 80D) & GST Breakup: Can you provide a clear breakup of the base premium and GST so I can accurately claim my tax deduction under Section 80D of the Income Tax Act?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n30s",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "star-red-carpet",
+   "kind": "the premium and GST breakup is not in a wording (it only says 80-D relief applies)",
+   "q": "Tax Deduction (Section 80D) & GST Breakup: Can you provide a clear breakup of the base premium and GST so I can accurately claim my tax deduction under Section 80D of the Income Tax Act?",
+   "not_in_document": true,
+   "basis": [
+    "Insured Person is eligible for relief under Section 80-D of the Income Tax Act"
+   ]
+  },
+  {
+   "id": "n30b",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "sbi-arogya-supreme",
+   "kind": "the premium and GST breakup is not in a wording",
+   "q": "Tax Deduction (Section 80D) & GST Breakup: Can you provide a clear breakup of the base premium and GST so I can accurately claim my tax deduction under Section 80D of the Income Tax Act?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n30h",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "hdfcergo-optima-secure",
+   "kind": "the premium and GST breakup is not in a wording",
+   "q": "Tax Deduction (Section 80D) & GST Breakup: Can you provide a clear breakup of the base premium and GST so I can accurately claim my tax deduction under Section 80D of the Income Tax Act?",
+   "not_in_document": true,
+   "basis": []
+  },
+  {
+   "id": "n30j",
+   "by": "Animesh",
+   "group": "new topic",
+   "doc": "bajaj-health-guard",
+   "kind": "the premium and GST breakup is not in a wording",
+   "q": "Tax Deduction (Section 80D) & GST Breakup: Can you provide a clear breakup of the base premium and GST so I can accurately claim my tax deduction under Section 80D of the Income Tax Act?",
+   "not_in_document": true,
+   "basis": []
+  }
+ ]
+}

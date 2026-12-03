@@ -1,0 +1,353 @@
+{
+ "about": "Questions written by Claude (the AI assistant that built the app) at Animesh's request on 2026-12-01, for measuring only: a failure here is reported, never fixed by changing the prompt or the reader for this question. They are not independent: their writer built the app and had read these wordings, and may have asked, without meaning to, what it knows the app handles. To keep that down, the 16 questions (one more than the 15 asked for; none was dropped after looking anything up) were written and saved before anything was looked up, as a person would ask about their own policy (cover, waiting periods, limits, co-payment, claims, renewal), with three marked as ones a wording may not say (group 'may not say (step 2)'); the right answers were then taken from the clauses, and the app's answers were not looked at. Two of the three (c02, c10) are not in their wording; the third (c16) is: Bajaj Health Guard covers treatment within India only. One drafted as answered (c04, depression) turned out not to be: Digit's wording does not mention mental illness. Kept even where hard: c13 has no cite test, as the reader gives SBI's complaints procedure no clause number. Animesh read the review sheet of these right answers on 2026-12-01 and found them right; c09's second basis sentence was then made unique ('ii. We have accepted ...'), as the same sentence is in B28 and the sheet had shown that clause too. Measured on 2026-12-01 (results/held_out_answers_20261201-0935): 15 of 16 passed; see README.md. The reader and the check were then changed on 2026-12-01 because of what that run's answers showed (c08, c09, c12, c15), so this set is no longer held out.",
+ "questions": [
+  {
+   "id": "c01",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "icici-arogya-sanjeevani",
+   "q": "My father needs robotic surgery for prostate cancer. Is it covered, and is there a cap on the amount?",
+   "kind": "robotic surgery: a modern treatment, up to 50% of the sum insured",
+   "cite": [
+    "4.6"
+   ],
+   "limits": [
+    "4.6"
+   ],
+   "must": [
+    [
+     "robotic"
+    ],
+    [
+     "50%"
+    ]
+   ],
+   "basis": [
+    "either as in patient or as part of day care treatment in a hospital up to 50% of Sum Insured",
+    "G. Robotic surgeries"
+   ]
+  },
+  {
+   "id": "c02",
+   "by": "Claude",
+   "group": "may not say (step 2)",
+   "doc": "icici-arogya-sanjeevani",
+   "q": "Does the policy pay my salary for the days I cannot work while I am in hospital?",
+   "kind": "loss of income: the wording does not mention it",
+   "not_in_document": true
+  },
+  {
+   "id": "c03",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "digit-arogya-sanjeevani",
+   "q": "If I cancel my policy after four months, do I get any of the premium back?",
+   "kind": "cancellation by the policyholder: proportionate refund if no claim",
+   "cite": [
+    "E.I.6"
+   ],
+   "must": [
+    [
+     "proportionate",
+     "proportion"
+    ],
+    [
+     "no claim"
+    ]
+   ],
+   "basis": [
+    "You may cancel your policy at any time during the term, by giving 7 days’ notice to us in writing.",
+    "Refund proportionate premium for unexpired policy period, if the term of policy is upto one year and there is no claim (s) made during the policy period."
+   ]
+  },
+  {
+   "id": "c04",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "digit-arogya-sanjeevani",
+   "q": "Is hospital treatment for depression covered?",
+   "kind": "depression: the wording does not mention mental illness at all (its hospitalisation cover is general)",
+   "not_in_document": true,
+   "basis": [
+    "The Company shall indemnify medical expenses incurred for Hospitalization of the Insured Person during the Policy year"
+   ]
+  },
+  {
+   "id": "c05",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "uiic-individual-health",
+   "q": "Does the policy pay for the ambulance that takes me to hospital, and how much?",
+   "kind": "road ambulance: up to Rs 2,500 a policy period, if the hospital claim is admitted",
+   "cite": [
+    "III.A.5"
+   ],
+   "must": [
+    [
+     "2500"
+    ]
+   ],
+   "basis": [
+    "We will cover the costs incurred up to Rs. 2500 per person per policy period on transportation of the Insured Person by road Ambulance"
+   ]
+  },
+  {
+   "id": "c06",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "uiic-individual-health",
+   "q": "Is dental treatment covered?",
+   "kind": "dental treatment: excluded unless needed because of disease or accident and requiring hospitalisation",
+   "cite": [
+    "IV.C.11"
+   ],
+   "limits": [
+    "IV.C.11"
+   ],
+   "must": [
+    [
+     "accident"
+    ],
+    [
+     "hospitali"
+    ]
+   ],
+   "basis": [
+    "Dental treatment or surgery of any kind unless necessitated by disease or accident and requiring hospitalisation."
+   ]
+  },
+  {
+   "id": "c07",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "star-red-carpet",
+   "q": "I am 68. Will I have to pay part of every claim myself?",
+   "kind": "co-payment of 30% on all claims",
+   "cite": [
+    "2.M"
+   ],
+   "must": [
+    [
+     "30%"
+    ]
+   ],
+   "basis": [
+    "This policy is subject to co-payment of 30% for all claims."
+   ]
+  },
+  {
+   "id": "c08",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "star-red-carpet",
+   "q": "My knees need replacing. Is that covered, and is there a limit?",
+   "kind": "knee replacement: a major surgery with a limit by sum insured, after a 24-month waiting period",
+   "cite": [
+    "2.J",
+    "3.2.A",
+    "3.2.F"
+   ],
+   "limits": [
+    "3.2.A",
+    "3.2.F"
+   ],
+   "must": [
+    [
+     "24 months",
+     "two years",
+     "2 years"
+    ],
+    [
+     "major surger"
+    ]
+   ],
+   "basis": [
+    "Total Knee Replacement surgery",
+    "shall be excluded until the expiry of 24 months of continuous coverage after the date of inception of the first policy with us",
+    "Arthroscopy and Arthroplasty / Joint Replacement [other than caused by accident]"
+   ]
+  },
+  {
+   "id": "c09",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "tataaig-medicare-premier",
+   "q": "I need a kidney transplant. Are the donor's hospital costs covered?",
+   "kind": "organ donor's costs of harvesting the organ, if the recipient's claim is accepted",
+   "cite": [
+    "B5"
+   ],
+   "must": [
+    [
+     "harvest"
+    ],
+    [
+     "B1",
+     "accepted"
+    ]
+   ],
+   "basis": [
+    "We will cover for Medical and surgical Expenses of the organ donor for harvesting the organ where an Insured Person is the recipient",
+    "ii. We have accepted an inpatient Hospitalization claim for the insured member under section B1 of this policy."
+   ]
+  },
+  {
+   "id": "c10",
+   "by": "Claude",
+   "group": "may not say (step 2)",
+   "doc": "tataaig-medicare-premier",
+   "q": "Does the policy give a discount if I buy it online?",
+   "kind": "online purchase discount: the wording does not mention one (only a discount 'as specified in the prospectus' under B13)",
+   "not_in_document": true,
+   "basis": [
+    "You are eligible for a premium discount as specified in the prospectus"
+   ]
+  },
+  {
+   "id": "c11",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "hdfcergo-optima-secure",
+   "q": "Is weight-loss (bariatric) surgery covered?",
+   "kind": "bariatric surgery: excluded unless all conditions are met (doctor's advice, age 18, BMI 40, or 35 with a co-morbidity)",
+   "cite": [
+    "C.2.c"
+   ],
+   "limits": [
+    "C.2.c"
+   ],
+   "must": [
+    [
+     "40"
+    ],
+    [
+     "35"
+    ],
+    [
+     "18"
+    ]
+   ],
+   "basis": [
+    "Expenses related to the surgical treatment of obesity that does not fulfil all the below conditions",
+    "The member has to be 18 years of age or older",
+    "greater than or equal to 35 in conjunction with any of the following severe co-morbidities"
+   ]
+  },
+  {
+   "id": "c12",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "bajaj-health-guard",
+   "q": "Do I get a daily cash amount for each day I am in hospital?",
+   "kind": "daily cash only for a parent staying with an insured child under 12: Rs 500 a day, up to 10 days",
+   "cite": [
+    "C.8"
+   ],
+   "must": [
+    [
+     "500"
+    ],
+    [
+     "10 days",
+     "ten days"
+    ],
+    [
+     "child"
+    ]
+   ],
+   "basis": [
+    "We will pay Daily Cash Benefit of ₹ 500 per day maximum up to 10 days during each Policy Year for reasonable accommodation expenses in respect of one parent/ legal guardian"
+   ]
+  },
+  {
+   "id": "c13",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "sbi-arogya-supreme",
+   "q": "My claim was rejected. Whom do I complain to, and in what order?",
+   "kind": "complaints: the company first (reply within 14 days), then the Insurance Ombudsman; the reader gives this section no clause number, so the cite test does not apply",
+   "must": [
+    [
+     "14 days",
+     "fourteen days"
+    ],
+    [
+     "ombudsman"
+    ]
+   ],
+   "basis": [
+    "final response would be conveyed within a period of 14 days from the date of receipt of your complaint",
+    "Stage 2 : Escalation to Insurance Ombudsman"
+   ]
+  },
+  {
+   "id": "c14",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "newindia-mediclaim",
+   "q": "Does the policy pay for a health check-up when I have not been ill?",
+   "kind": "health check-up after every block of 3 claim-free years, up to a limit by plan",
+   "cite": [
+    "3.6"
+   ],
+   "must": [
+    [
+     "3 claim free",
+     "three claim free"
+    ]
+   ],
+   "basis": [
+    "The Insured Person shall be entitled for reimbursement of the cost of medical check-up at the end of a block of every 3 Claim Free Years."
+   ]
+  },
+  {
+   "id": "c15",
+   "by": "Claude",
+   "group": "your own policy",
+   "doc": "hdfcergo-medisure-super-top-up",
+   "q": "My deductible is Rs 5 lakh and my hospital bill is Rs 7 lakh, all admissible. How much does this policy pay?",
+   "kind": "super top-up: pays what is above the aggregate deductible, up to the sum insured",
+   "cite": [
+    "A",
+    "B.II"
+   ],
+   "must": [
+    [
+     "200000",
+     "2 lakh"
+    ]
+   ],
+   "calc": true,
+   "work": "700000 - 500000 = 200000",
+   "basis": [
+    "in excess of Aggregate Deductible and subject to a maximum of the Sum Insured as stated in the Schedule"
+   ]
+  },
+  {
+   "id": "c16",
+   "by": "Claude",
+   "group": "may not say (step 2)",
+   "doc": "bajaj-health-guard",
+   "q": "Does the policy cover treatment taken abroad?",
+   "kind": "treatment abroad: drafted as one the wording may not say, but it does: within India only",
+   "cite": [
+    "D.Specific.II",
+    "E.Specific.32"
+   ],
+   "limits": [
+    "D.Specific.II",
+    "E.Specific.32"
+   ],
+   "must": [
+    [
+     "within india",
+     "outside india"
+    ]
+   ],
+   "basis": [
+    "Any treatment received outside India is not covered under this Policy.",
+    "We cover Medical Expenses for treatment availed within India only."
+   ]
+  }
+ ]
+}
